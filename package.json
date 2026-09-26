@@ -1,0 +1,31 @@
+{
+  "name": "laboratorio-criptografia-blockchain",
+  "version": "1.0.0",
+  "description": "Laboratorio educativo de hashes, árboles de Merkle y firmas digitales con Node.js, ethers.js y Solidity.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/practica_criptografia.mjs",
+    "test": "node --test",
+    "compile:solidity": "solcjs --bin --abi contracts/VerificadorHash.sol -o build"
+  },
+  "keywords": [
+    "blockchain",
+    "criptografia",
+    "merkle",
+    "sha256",
+    "keccak256",
+    "firmas-digitales",
+    "solidity"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "ethers": "6.17.0"
+  },
+  "devDependencies": {
+    "solc": "0.8.30"
+  }
+}
