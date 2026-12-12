@@ -14,6 +14,18 @@ Entrega: rama `solucion-semana2` (ver `git log` y `CHANGELOG.md`)
 
 **Resultado técnico:** siete tareas implementadas; **40/40** comprobaciones del caso, **48/48** pruebas automáticas (8 base y 40 de actividad), **41/41** comprobaciones complementarias de las tareas 1 a 3 y **21/21** controles de coherencia de las evidencias. Antes de los cambios el taller daba 6/40 (34 pendientes). Las evidencias de `evidencias/` provienen de una sola ejecución de `node scripts/generar_evidencias.mjs`. El inventario con SHA-256 está en `evidencias/MANIFIESTO.json` y la lectura interpretada de recibos y estado en `evidencias/LECTURA.md`.
 
+## Cómo responde este informe a lo solicitado
+
+| Lo que pide el enunciado | Sección de este informe |
+|---|---|
+| Explicar las decisiones sobre **red, interfaz, dependencias, permisos y actualización** | Sección 4 (una decisión por capa) y pasos 1 a 4 de la sección 2 |
+| Analizar **alternativas, riesgos y restricciones** | Sección 4 (columnas de alternativa y riesgo), 4.1 (restricciones del caso) y sección 9 |
+| **Procedimiento de cambio** con responsables, aprobación, pausa, verificación y reanudación | Sección 6 (6.1 responsables y aprobación, 6.2 criterios para mantener la pausa, 6.3 reversión) |
+| **Dos mejoras** sustentadas en los resultados | Sección 10 (mejora 1 y mejora 2, cada una con evidencia, responsable y riesgo que reduce) |
+| Evidencias, prueba positiva y negativa por capa, inconsistencias | Sección 5 |
+
+Este archivo (`docs/INFORME.md`) es el informe completo. Las versiones en PDF y Word con el mismo contenido están en `entrega/`.
+
 ## Material de trabajo: los tres archivos del taller
 
 | Archivo | Qué contiene | Cómo se usó |
@@ -250,7 +262,9 @@ Cada paso se desarrolla igual: objetivo, qué se hizo, qué resultó y qué deci
 
 En el código del taller, `git diff 48e53fb..HEAD -- contracts test datos src/casos_prueba.mjs src/entorno.mjs src/pasarela.mjs` solo cambia el cuerpo de las cuatro funciones Solidity que tenían `PENDIENTE`, y en `src/actividad.mjs` solo cambian las tres funciones de la actividad. Los scripts `complementarias.mjs`, `generar_evidencias.mjs` y `verificar_evidencias.mjs` son nuevos y no modifican nada del laboratorio.
 
-## 4. Registro de decisiones
+## 4. Decisiones sobre red, interfaz, dependencias, permisos y actualización
+
+Cada fila es una decisión, con la alternativa considerada, su justificación y el riesgo o limitación que queda.
 
 | Decisión | Alternativa | Justificación | Riesgo o limitación |
 |---|---|---|---|
@@ -260,6 +274,18 @@ En el código del taller, `git diff 48e53fb..HEAD -- contracts test datos src/ca
 | **Roles y responsabilidad administrativa.** Cuatro roles en cuatro cuentas, con validación en `initialize` | Un solo propietario (`Ownable`) | Si se compromete el operador, el atacante no puede pausar ni actualizar (C12, U02). Si se compromete el actualizador, no puede operar y solo actualiza con pausa | `DEFAULT_ADMIN_ROLE` puede concederse los demás roles: en la práctica sigue siendo un punto único de control |
 | **Límites por operación, día y acumulado global.** 800 / 1.400 / 2.000 sacos con fronteras inclusivas | Solo límite unitario; ventana móvil de 24 h; fronteras estrictas | Cada límite contiene un riesgo distinto: una operación grande, muchas operaciones en un día o la exposición total. Un límite unitario no basta porque dos solicitudes de 700 superarían el máximo diario. El enunciado acepta valores exactamente iguales al límite (C07, C10, U08) | El día UTC permite hasta 2 × 1.400 en pocos minutos alrededor de la medianoche; el validador influye levemente en `block.timestamp`. Los límites no tienen funciones para modificarlos: cambiarlos exige otra actualización |
 | **Procedimiento de actualización.** UUPS con rol y pausa previa, configuración separada y reanudación por seguridad | Proxy transparente; migrar a un contrato nuevo; `upgradeToAndCall` con inicialización atómica | La pausa impide operar con la lógica a medio cambiar. Si se reanuda sin configurar, V2 falla de forma segura (U05). La dirección y el estado se conservan sin migrar datos | Entre el upgrade e `initializeV2` existe una ventana (cubierta por la pausa). No hay multifirma ni demora temporal, y el layout comparado cubre solo el prefijo del caso. En UUPS, una V3 que olvidara `_authorizeUpgrade` dejaría el proxy sin control |
+
+### 4.1 Restricciones del caso
+
+| Restricción | De dónde viene | Cómo condicionó la solución |
+|---|---|---|
+| No cambiar nombres, parámetros, variables, orden del almacenamiento, modificadores ni pruebas | Enunciado y `docs/CONTRATO.md` | Las tareas se resolvieron solo dentro de las siete funciones; el poder del administrador se documentó como riesgo en lugar de cambiar el contrato |
+| Versiones fijadas: Node.js 24, Hardhat 3.0.9, ethers 6.15.0, solc 0.8.30, OpenZeppelin 5.4.0 | `package-lock.json` | Instalación con `npm ci --ignore-scripts`; sin actualizar dependencias |
+| Ejecución local, sin RPC contratados ni servicios externos | Enunciado | EVM en memoria (chainId 31337) y pasarela en 127.0.0.1; el inventario inseguro no se inicia |
+| Red y dependencias representadas con datos preparados | `datos/escenarios.json` | Los indicadores son condiciones de riesgo, no pruebas de ataque; `pruebaValida` no es verificación criptográfica |
+| Cantidades de demostración, sin transferencia de activos | Enunciado | El gas se mide pero no se convierte a dinero |
+| Las evidencias deben ser de una misma sesión | Enunciado | `generar_evidencias.mjs` y control de coherencia 21/21 |
+| La aprobación del despliegue corresponde al comité del consorcio | Enunciado | El procedimiento de cambio separa quien propone, quien aprueba y quien ejecuta |
 
 ## 5. Evidencias
 
@@ -329,7 +355,9 @@ Fuentes: `evidencias/resultados.json` (40 comprobaciones aisladas con snapshot),
 
 Para comprobar que el verificador realmente detecta problemas hicimos dos pruebas negativas en una copia fuera del repositorio: (1) un archivo con la clave privada de la cuenta 0 y un campo `token` → el control falló como debía (20/21); (2) `final.total` cambiado a 2001 → falló el control de la frontera. En el primer intento la clave que pegamos estaba mal copiada y el control no la detectó; lo revisamos derivando la clave con ethers y repetimos la prueba con el valor correcto. Lo dejamos anotado porque una prueba negativa mal construida da una falsa sensación de seguridad.
 
-## 6. Procedimiento de cambio
+## 6. Procedimiento de cambio: responsables, aprobación, pausa, verificación y reanudación
+
+Secuencia: proponer → revisar → aprobar (comité) → **pausar** (seguridad) → actualizar (actualizador) → configurar (administrador) → **verificar** (revisor y seguridad) → **reanudar** (seguridad) → monitorear.
 
 ### 6.1 Responsables
 
@@ -396,7 +424,7 @@ Volver a apuntar el proxy a V1 no es automáticamente seguro. V1 ignoraría el s
 
 Otras limitaciones: las direcciones y hashes cambian en cada ejecución; el gas medido es de ejecución local; la comparación de layout solo cubre las variables del caso; cuatro cuentas de desarrollo no equivalen a cuatro organizaciones independientes.
 
-## 10. Recomendación y mejoras
+## 10. Recomendación y dos mejoras sustentadas en los resultados
 
 **Decisión: continuar como piloto, con ajustes. No se recomienda la operación empresarial todavía.**
 
