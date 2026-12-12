@@ -56,7 +56,16 @@ contract RegistroV1 is Initializable, AccessControlUpgradeable,
         external onlyRole(OPERADOR) whenNotPaused
     {
         // TAREA 5: la EVM revierte todas las escrituras si una regla falla.
-        revert Pendiente("TAREA 5 registrar");
+        // Primero se validan todas las reglas (checks) y luego se escribe el estado (effects).
+        ReglasOperativas.validarOperacion(referencia, cantidad, limitePorOperacion);
+        if (referencias[referencia]) revert ReferenciaRepetida();
+        uint256 dia = block.timestamp / 1 days; // día UTC, no ventana móvil de 24 h
+        if (procesadoPorDia[dia] + cantidad > limiteDiario) revert LimiteDiarioExcedido();
+        _comprobarLimiteExtra(cantidad); // vacío en V1; en V2 aplica el límite global
+        referencias[referencia] = true;
+        totalProcesado += cantidad;
+        procesadoPorDia[dia] += cantidad;
+        emit OperacionRegistrada(referencia, msg.sender, cantidad, totalProcesado, dia);
     }
 
     function pausar() external onlyRole(SEGURIDAD) { _pause(); }
