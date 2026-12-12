@@ -21,5 +21,6 @@ Base: archivo del taller `semana2-seguridad-blockchain-main.zip`, idéntico al r
 | 13 | Comparativa con el laboratorio MediRuta y vista con estilo de las demostraciones de clase | `material_referencia/ejecucion_mediruta/`, `docs/ENTREGABLE.html` | Ejecución del laboratorio guiado (40/40, mismo gas por etapa) y vista HTML del entregable | — |
 | 14 | Carpeta de productos de la entrega | `entrega/` | Informe en PDF y Word y vista HTML dentro del repositorio | — |
 | 15 | Informe organizado según lo solicitado | `docs/INFORME.md`, `README.md`, `entrega/` | Guía de correspondencia con el enunciado; secciones de decisiones, restricciones, procedimiento de cambio y dos mejoras con títulos explícitos; enlace al informe desde el README | — |
+| 16 | Auditoría contra los requisitos de entrega | `README.md`, `evidencias/`, `scripts/generar_evidencias.mjs` | README con secciones de instalación, diagnóstico, compilación, ejecución y evidencias; capturas PNG de cada comando; evidencias regeneradas en una sola sesión; manifiesto con 36 archivos | 40/40, 48/48, 41/41, 21/21 |
 
 No se modificaron nombres de funciones, parámetros, variables, orden del almacenamiento, modificadores, pruebas, datos ni versiones de dependencias. Los refuerzos del punto 12 son validaciones adicionales dentro de las mismas funciones y no cambian ningún resultado esperado de las 40 comprobaciones.

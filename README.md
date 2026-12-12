@@ -1,31 +1,80 @@
 # CacaoAndes Laboratorio autónomo de la semana 2
 
-> **Entrega del Grupo 8** (Cevallos Toro, Henry Paul; Sandoval Robayo, Erick Fabian; Vallejos Tapia, Diana Carolina).
->
-> **Informe completo:** [docs/INFORME.md](docs/INFORME.md) (también en PDF y Word en [entrega/](entrega/)) · Vista resumida: `entrega/ENTREGABLE.html`
->
-> **Entrega resuelta.** Las siete tareas están completas: **40/40 comprobaciones del caso** y **48/48 pruebas automáticas** con Node.js 24.24.0. Las evidencias de una misma ejecución están en `evidencias/`, el informe en `docs/INFORME.md`, la matriz de requisitos, pruebas, evidencias y criterios en `docs/MATRIZ.md` y el registro de modificaciones en `CHANGELOG.md`.
->
-> Reproducir en una copia limpia:
->
-> ```sh
-> npm ci --ignore-scripts
-> node scripts/diagnostico.mjs
-> node --test test/base.test.mjs                 # 8/8
-> node scripts/ejecutar.mjs --grupo=red           # 4/4
-> node scripts/ejecutar.mjs --grupo=rpc           # 8/8
-> node scripts/ejecutar.mjs --grupo=dependencias  # 6/6
-> node scripts/ejecutar.mjs --grupo=contrato      # 13/13
-> node scripts/ejecutar.mjs --grupo=actualizacion # 9/9
-> node scripts/ejecutar.mjs                       # 40/40 + demostración V2, total 2000
-> node --test test/*.test.mjs                     # 48/48
-> # o bien, en un solo paso, generar_evidencias.mjs (abajo). Para verificar:
-> node scripts/verificar_evidencias.mjs           # 21/21 controles de coherencia y secretos
-> node scripts/complementarias.mjs                # 41/41 comprobaciones complementarias (sin EVM)
-> node scripts/generar_evidencias.mjs             # todo en una sesión → evidencias/ (consola, LECTURA, MANIFIESTO)
-> ```
->
-> Las direcciones, hashes y gas pueden variar entre corridas; lo que debe repetirse son los resultados (status, rechazos, totales y fronteras).
+## Entrega del Grupo 8
+
+Integrantes: Cevallos Toro, Henry Paul; Sandoval Robayo, Erick Fabian; Vallejos Tapia, Diana Carolina.
+
+**Resultado:** siete tareas completas; 40/40 comprobaciones del caso, 48/48 pruebas automáticas, 41/41 comprobaciones complementarias y 21/21 controles de coherencia de las evidencias (Node.js 24.24.0).
+
+**Informe completo:** [docs/INFORME.md](docs/INFORME.md) · PDF y Word en [entrega/](entrega/) · Matriz: [docs/MATRIZ.md](docs/MATRIZ.md) · Registro de modificaciones: [CHANGELOG.md](CHANGELOG.md)
+
+### 1. Requisitos
+
+- Node.js 24 (ver `.nvmrc`) y npm.
+- Conexión a Internet solo para instalar las dependencias la primera vez. No se usan RPC externos, wallets, claves propias ni variables de entorno.
+
+### 2. Instalación
+
+```sh
+npm ci --ignore-scripts
+```
+
+Instala exactamente las versiones de `package-lock.json`: Hardhat 3.0.9, ethers 6.15.0, solc 0.8.30 y OpenZeppelin Contracts / Contracts Upgradeable 5.4.0.
+
+### 3. Diagnóstico
+
+```sh
+node scripts/diagnostico.mjs
+node --test test/base.test.mjs          # 8/8
+```
+
+Debe indicar Node.js 24, Solidity 0.8.30, EVM shanghai y prefijo de almacenamiento compatible.
+
+### 4. Compilación
+
+```sh
+node scripts/compilar.mjs
+```
+
+Compila `contracts/*.sol` con el solc local fijado y deja los artefactos en `artifacts/` (excluida del control de versiones).
+
+### 5. Ejecución
+
+```sh
+node scripts/ejecutar.mjs --grupo=red           # 4/4
+node scripts/ejecutar.mjs --grupo=rpc           # 8/8
+node scripts/ejecutar.mjs --grupo=dependencias  # 6/6
+node scripts/ejecutar.mjs --grupo=contrato      # 13/13
+node scripts/ejecutar.mjs --grupo=actualizacion # 9/9
+node scripts/ejecutar.mjs                       # 40/40 + demostración final (V2, total 2000)
+node --test test/*.test.mjs                     # 48/48
+node scripts/complementarias.mjs                # 41/41 (sin EVM)
+```
+
+### 6. Evidencias en una sola sesión
+
+```sh
+node scripts/generar_evidencias.mjs     # ejecuta todo lo anterior y escribe evidencias/
+node scripts/verificar_evidencias.mjs   # 21/21: misma sesión, coherencia y ausencia de secretos
+```
+
+| Archivo | Contenido |
+|---|---|
+| `evidencias/resultados.json` | Las 40 comprobaciones por capa |
+| `evidencias/almacenamiento.json` | Comparación del layout V1 → V2 |
+| `evidencias/demostracion.json` | Estado antes y después de actualizar, antes de la frontera y final |
+| `evidencias/recibos.json` | 11 recibos: hash, bloque, status, gas y logs |
+| `evidencias/LECTURA.md` | Consulta vs. transacción aceptada vs. revertida; recibos con evento; estado del proxy |
+| `evidencias/consola/` y `evidencias/capturas/` | Salidas de cada comando (texto y PNG), con el comando y el código de salida |
+| `evidencias/MANIFIESTO.json` | SHA-256 de cada archivo y control de secretos |
+
+Las direcciones y los hashes cambian en cada ejecución; status, rechazos, totales y fronteras se repiten.
+
+### 7. Estructura
+
+`contracts/` contratos · `src/` actividad y entorno · `test/` pruebas · `datos/` caso · `scripts/` ejecución y evidencias · `evidencias/` productos · `docs/` informe, matriz y material docente · `entrega/` informe en PDF/Word y vista HTML · `material_referencia/` enunciado, laboratorio MediRuta y demostraciones de clase.
+
+---
 
 Autor: Iván Reyes. Evaluación: rúbrica institucional sobre 40 puntos.
 

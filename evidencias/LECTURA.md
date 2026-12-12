@@ -18,7 +18,7 @@ Generado por `node scripts/generar_evidencias.mjs` a partir de `demostracion.jso
 | 5 | registro V1 segunda | 1 | 71.337 | 1 | OperacionRegistrada | cantidad 700, acumulado 1300, día UTC 20738 |
 | 6 | rechazo del exceso diario | 0 | 40.422 | 0 | ninguno | — |
 | 7 | pausa | 1 | 51.986 | 1 | Paused | — |
-| 8 | upgrade V2 | 1 | 40.013 | 1 | Upgraded | — |
+| 8 | upgrade V2 | 1 | 40.001 | 1 | Upgraded | — |
 | 9 | configuración V2 | 1 | 61.915 | 1 | Initialized | versión 2 |
 | 10 | reanudar | 1 | 30.175 | 1 | Unpaused | — |
 | 12 | rechazo del exceso global | 0 | 44.877 | 0 | ninguno | — |
@@ -32,9 +32,9 @@ El bloque que falta entre la reanudación y el primer registro de V2 es el bloqu
 
 | Dato | Antes (V1) | Después (V2) | Lectura |
 |---|---|---|---|
-| Dirección del proxy | `0x9f2d573748A43669E7547900035900b4dD25c07e` | `0x9f2d573748A43669E7547900035900b4dD25c07e` | se conserva |
+| Dirección del proxy | `0x82d804Bf7a227667386664088974B5Ce589365c3` | `0x82d804Bf7a227667386664088974B5Ce589365c3` | se conserva |
 | Versión | V1 | V2 | cambia (esperado) |
-| Slot ERC-1967 de implementación | `…c1120487a1a021ae256bbd54dfd33f8426ca00e9` | `…1e52ed0bfece09ad6c0d92972f64d26eb24d9481` | cambia (esperado) |
+| Slot ERC-1967 de implementación | `…90cf18070daec232186e91aec3b91df9aef79b4b` | `…3e4b13f86d36b822c90f3ce29584006d906c8d6b` | cambia (esperado) |
 | Slot 0 totalProcesado | 1300 | 1300 | se conserva |
 | Slot 1 limitePorOperacion | 800 | 800 | se conserva |
 | Slot 2 limiteDiario | 1400 | 1400 | se conserva |

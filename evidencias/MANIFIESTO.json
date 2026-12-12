@@ -66,19 +66,79 @@
   ],
   "controlSecretos": {
     "ok": true,
-    "detalle": "22 archivos revisados",
+    "detalle": "37 archivos revisados",
     "nota": "Las claves de las cuentas de desarrollo, el mnemónico y el token de la pasarela no se escriben en las evidencias."
   },
   "archivos": [
     {
       "archivo": "LECTURA.md",
       "bytes": 2705,
-      "sha256": "3a2ec8834ebafdf6bce87c6ce186bfa64eab09f71fd56f05cade2e0759adb587"
+      "sha256": "0cb1813c8c6b6d5a32a11986c9f073ba92b8865799540569af68086efe7aaa62"
     },
     {
       "archivo": "almacenamiento.json",
       "bytes": 2290,
       "sha256": "36c4b6369d28c38f4de1b0b98473324999f382a878a65c6eb412e6fff40b077a"
+    },
+    {
+      "archivo": "capturas/01_version.png",
+      "bytes": 8445,
+      "sha256": "922a89f4639165afc2edb0707e3a23bc0309e4dfea3b580c7dbf3b85824615df"
+    },
+    {
+      "archivo": "capturas/02_diagnostico.png",
+      "bytes": 27000,
+      "sha256": "7f068d8a53ee71ef90db6c5ea6a13594d1a62974594bdd81dc9be37f5ecb19ab"
+    },
+    {
+      "archivo": "capturas/03_pruebas_base.png",
+      "bytes": 57225,
+      "sha256": "597b4274cb893906e2c4aaae362d42efd5fa9e2fe53e345d2fcbcdcac877da82"
+    },
+    {
+      "archivo": "capturas/04_grupo_red.png",
+      "bytes": 28853,
+      "sha256": "17c1f222a96337500e0627251dcdf04823ec2bfc6dd0da379c6a990f6de68b81"
+    },
+    {
+      "archivo": "capturas/05_grupo_rpc.png",
+      "bytes": 41541,
+      "sha256": "ed4c0b35133e5e307ab98dfb60c67cfb260ec4aff1a3bc4dcd9e4333f73b2814"
+    },
+    {
+      "archivo": "capturas/06_grupo_dependencias.png",
+      "bytes": 33258,
+      "sha256": "fa9f3b29519041a9ebda4bb0c357a95b72002f00cd1b863bf6fff62ab35cfed4"
+    },
+    {
+      "archivo": "capturas/07_grupo_contrato.png",
+      "bytes": 61955,
+      "sha256": "35118191d3f84fd6355e0bb954df17bc13a6420d3e772c3d5da3748b653fb892"
+    },
+    {
+      "archivo": "capturas/08_grupo_actualizacion.png",
+      "bytes": 54154,
+      "sha256": "188ffc5ae730c804d3e4218f20c971e53f543c219860095e360545abb84f2131"
+    },
+    {
+      "archivo": "capturas/09_ejecucion_completa.png",
+      "bytes": 168757,
+      "sha256": "6e7a5af958e7e23442fb583b471668cadd8bc317959e3d4e69f88384fa1cece2"
+    },
+    {
+      "archivo": "capturas/10_pruebas_48.png",
+      "bytes": 238416,
+      "sha256": "e353b2047f1f19716b7251f43380985223b55c4a4e9b0167c6fedc3ec9e34903"
+    },
+    {
+      "archivo": "capturas/11_complementarias.png",
+      "bytes": 171379,
+      "sha256": "6e6a3798cec1116e1d5b8f9035766b3ffc81e28f9d1b92b28f523c44e3ea192c"
+    },
+    {
+      "archivo": "capturas/12_verificacion_evidencias.png",
+      "bytes": 128098,
+      "sha256": "48d2f236a0c036f4432232f39776538394adb4ff7d751ca266badd61d174cebe"
     },
     {
       "archivo": "complementarias.json",
@@ -97,8 +157,8 @@
     },
     {
       "archivo": "consola/03_pruebas_base.txt",
-      "bytes": 674,
-      "sha256": "555682d70581fa02454d7e82fe2149cf2742c8b26f542d0e585d82e2600c48f0"
+      "bytes": 673,
+      "sha256": "abc0b26c2158fa8119f5f6a37ef1a782fe9b0869ce9fd4862af0e03764abd6ce"
     },
     {
       "archivo": "consola/04_grupo_red.txt",
@@ -133,7 +193,7 @@
     {
       "archivo": "consola/10_pruebas_48.txt",
       "bytes": 3088,
-      "sha256": "15b285f3051ba6add11f9acb806b000fcc5e3fa87079533fe223929894ea52cf"
+      "sha256": "cd92a27bb5a0f9e7e7875f2cb9d312af98f17105b50f59076f1647b0cacdc844"
     },
     {
       "archivo": "consola/11_complementarias.txt",
@@ -143,17 +203,17 @@
     {
       "archivo": "consola/12_verificacion_evidencias.txt",
       "bytes": 1738,
-      "sha256": "c840b0d7a621231ce10aa1945047bf687254e6949a96b82c8a8225e46332a8ef"
+      "sha256": "85cc13d0f87c9ce45d1cfb45a03e8e7eb1d6cf8ac23e0ca3f73abf057010e2e4"
     },
     {
       "archivo": "demostracion.json",
       "bytes": 11742,
-      "sha256": "ef3b8b1d2b5825e45203f7b86f4e71e1deeec090a544ad160469381537f15ed0"
+      "sha256": "130ead66188c540466268856e98038cc7d7def7954feeadee4c2902eaad0243b"
     },
     {
       "archivo": "grupos/resultados-actualizacion.json",
       "bytes": 3264,
-      "sha256": "252a3fdaf61f4b03514a8cab36e69216023f0100f58542e8158bd9a33f278057"
+      "sha256": "f29300a613e100f1321116f12e4bc32d8ba7428eda7cd273fcbf01373c50010c"
     },
     {
       "archivo": "grupos/resultados-contrato.json",
@@ -178,17 +238,17 @@
     {
       "archivo": "recibos.json",
       "bytes": 5626,
-      "sha256": "479bb1a462f4e6e4892bdbdd43fe243bb33a4d67b9e4a12c7d1011164e5d4f9c"
+      "sha256": "c244d74dbe90e109d68e65389abe63261fec1d822d79d01675d51577ceb3ba5e"
     },
     {
       "archivo": "resultados.json",
       "bytes": 7058,
-      "sha256": "22645afdd342a4b34347a2dbfdaef3bb20da8a7df816428663c46d50198120ba"
+      "sha256": "dd405fb94e7678f9311a2a57150c225182fc7fd338416a104f1aa6ec636fe1e7"
     },
     {
       "archivo": "verificacion_evidencias.json",
       "bytes": 4734,
-      "sha256": "924c22a0b11f505a04b06d9e2abe3d4b49fa413d49731b8a45a581cf363893d1"
+      "sha256": "89a156e4a44c044760bf26938e93a173309f686b068f57ba4e4d913a09bd022f"
     }
   ]
 }

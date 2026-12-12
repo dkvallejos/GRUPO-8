@@ -57,7 +57,7 @@ También se usaron el enunciado (PDF del escenario), los archivos de configuraci
 | 15 | Una prueba positiva y una negativa por capa, con interpretación | Sección 5.2 | Red, RPC, dependencias, contrato V1, actualización y V2 | ✔ |
 | 16 | Controles demostrados frente a los que requieren mecanismos externos o gobierno | Sección 9 | Tabla "Demostrado" frente a "Requiere" | ✔ |
 | 17 | Sin node_modules, claves privadas ni credenciales | Todo el entregable | `.gitignore`; control de secretos en `verificacion_evidencias.json` y `MANIFIESTO.json`; el token RPC no se escribe | ✔ |
-| 18 | Salidas que identifiquen el comando y el resultado | `evidencias/consola/*.txt` | Cada archivo empieza con el comando ejecutado y termina con su código de salida | ✔ |
+| 18 | Capturas o salidas que identifiquen el comando y el resultado | `evidencias/consola/*.txt` y `evidencias/capturas/*.png` | Cada salida empieza con el comando ejecutado y termina con su código de salida; las 12 capturas muestran lo mismo en imagen | ✔ |
 | 19 | Uso del laboratorio guiado y del material de clase | Sección "Material de trabajo", 1.4 y `material_referencia/` | Relación explícita de cada archivo con la solución | ✔ |
 
 ## Cumplimiento de la rúbrica institucional (40 puntos)
@@ -210,7 +210,7 @@ Cada paso se desarrolla igual: objetivo, qué se hizo, qué resultó y qué deci
 
 **Permiso de actualización.** `_authorizeUpgrade` comprueba `_checkRole(ACTUALIZADOR)` y luego `_requirePaused()`. U02: el operador recibe `AccessControlUnauthorizedAccount` y el actualizador sin pausa recibe `ExpectedPause`. Al comprobar el rol primero, una cuenta no autorizada no aprende nada sobre el estado de pausa. La secuencia es: seguridad pausa → el actualizador ejecuta `upgradeToAndCall(V2, 0x)` → el administrador ejecuta `initializeV2(2000)` durante la pausa → seguridad reanuda.
 
-**Qué se conserva (U03 y demostración).** La dirección del proxy (`0x9f2d…c07e`), su código (`eth_getCode` idéntico), el total de 1.300, los límites de 800 y 1.400, los roles `OPERADOR` y `ACTUALIZADOR`, la referencia `BASE-1` y el acumulado diario de 1.300. Lo que cambia es el slot ERC-1967 de implementación (`0x3608…2bbc`), que pasa de `…c1120487…` a `…1e52ed0b…`, y el slot 5, de 0 a 2.000.
+**Qué se conserva (U03 y demostración).** La dirección del proxy (`0x82d8…65c3`), su código (`eth_getCode` idéntico), el total de 1.300, los límites de 800 y 1.400, los roles `OPERADOR` y `ACTUALIZADOR`, la referencia `BASE-1` y el acumulado diario de 1.300. Lo que cambia es el slot ERC-1967 de implementación (`0x3608…2bbc`), que pasa de `…90cf1807…` a `…3e4b13f8…`, y el slot 5, de 0 a 2.000.
 
 **Conservar la dirección no es conservar el estado.** La dirección es solo el punto de entrada. El estado está bien conservado cuando la nueva lógica interpreta cada slot como lo hacía la anterior. Si V2 hubiera insertado `limiteGlobal` antes de `totalProcesado`, la dirección sería la misma, pero V2 leería el total como límite global. Por eso se comparan el layout y los valores después del cambio.
 
@@ -289,7 +289,7 @@ Cada fila es una decisión, con la alternativa considerada, su justificación y 
 
 ## 5. Evidencias
 
-Fuentes: `evidencias/resultados.json` (40 comprobaciones aisladas con snapshot), `evidencias/demostracion.json` y `evidencias/recibos.json` (recorrido final sin snapshots), `evidencias/almacenamiento.json`, `evidencias/complementarias.json`, `evidencias/LECTURA.md` y la salida de consola en `evidencias/consola/`. Las direcciones y hashes cambian en cada ejecución; las aceptaciones, rechazos, totales y, en este entorno, el gas, no.
+Fuentes: `evidencias/resultados.json` (40 comprobaciones aisladas con snapshot), `evidencias/demostracion.json` y `evidencias/recibos.json` (recorrido final sin snapshots), `evidencias/almacenamiento.json`, `evidencias/complementarias.json`, `evidencias/LECTURA.md` la salida de consola en `evidencias/consola/` y sus capturas en `evidencias/capturas/`. Las direcciones y hashes cambian en cada ejecución; las aceptaciones, rechazos, totales y, en este entorno, el gas, no.
 
 | Requisito | Comando o prueba | Esperado | Obtenido | Archivo y lectura del resultado |
 |---|---|---|---|---|

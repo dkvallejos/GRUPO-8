@@ -1,13 +1,13 @@
 $ node --test test/base.test.mjs
 
-✔ B01 versión fijada del compilador (0.780785ms)
-✔ B02 los contratos producen bytecode y ABI (0.147979ms)
-✔ B03 el cambio de versión conserva el prefijo del storage del caso (0.202972ms)
-✔ B04 la pasarela está ligada a loopback y puerto asignado (0.183491ms)
-✔ B05 GET se rechaza antes del procesamiento (21.788864ms)
-✔ B06 cuerpos superiores a 2048 bytes se rechazan (6.181151ms)
-✔ B07 JSON mal formado se rechaza (2.315911ms)
-✔ B08 solicitudes por lotes se rechazan (2.105059ms)
+✔ B01 versión fijada del compilador (0.711434ms)
+✔ B02 los contratos producen bytecode y ABI (0.139873ms)
+✔ B03 el cambio de versión conserva el prefijo del storage del caso (0.201035ms)
+✔ B04 la pasarela está ligada a loopback y puerto asignado (0.178486ms)
+✔ B05 GET se rechaza antes del procesamiento (28.981609ms)
+✔ B06 cuerpos superiores a 2048 bytes se rechazan (5.637281ms)
+✔ B07 JSON mal formado se rechaza (1.98769ms)
+✔ B08 solicitudes por lotes se rechazan (1.680216ms)
 ℹ tests 8
 ℹ suites 0
 ℹ pass 8
@@ -15,6 +15,6 @@ $ node --test test/base.test.mjs
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1642.773809
+ℹ duration_ms 1615.204223
 
 [código de salida: 0]

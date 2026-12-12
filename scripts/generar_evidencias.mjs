@@ -5,6 +5,7 @@
  *  - complementarias.json, grupos/resultados-*.json, LECTURA.md, verificacion_evidencias.json.
  *  - MANIFIESTO.json: SHA-256 de cada archivo y resultado del control de secretos.
  * Uso: node scripts/generar_evidencias.mjs
+ *      node scripts/generar_evidencias.mjs --solo-manifiesto   (recalcula MANIFIESTO.json, p. ej. tras añadir capturas)
  */
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -16,7 +17,11 @@ import { Interface } from 'ethers';
 const RAIZ = fileURLToPath(new URL('../', import.meta.url));
 const EVID = join(RAIZ, 'evidencias');
 const SAL = join(RAIZ, 'salidas');
-rmSync(EVID, { recursive: true, force: true });
+const soloManifiesto = process.argv.includes('--solo-manifiesto');
+const resumen = [];
+if (!soloManifiesto) {
+// Se conserva evidencias/capturas/ (imágenes de la consola); el resto se regenera.
+for (const n of (() => { try { return readdirSync(EVID); } catch { return []; } })()) if (n !== 'capturas') rmSync(join(EVID, n), { recursive: true, force: true });
 rmSync(SAL, { recursive: true, force: true });
 mkdirSync(join(EVID, 'consola'), { recursive: true });
 mkdirSync(join(EVID, 'grupos'), { recursive: true });
@@ -34,7 +39,6 @@ const pasos = [
   ['10_pruebas_48', 'node', ['--test', 'test/base.test.mjs', 'test/actividad.test.mjs']],
   ['11_complementarias', 'node', ['scripts/complementarias.mjs']],
 ];
-const resumen = [];
 function correr(nombre, cmd, args) {
   const r = spawnSync(cmd, args, { cwd: RAIZ, encoding: 'utf8', env: { ...process.env, FORCE_COLOR: '0', NO_COLOR: '1' } });
   const texto = `$ ${[cmd, ...args].join(' ')}\n\n${(r.stdout ?? '') + (r.stderr ?? '')}\n[código de salida: ${r.status}]\n`;
@@ -111,13 +115,14 @@ writeFileSync(join(EVID, 'LECTURA.md'), lectura);
 
 correr('12_verificacion_evidencias', 'node', ['scripts/verificar_evidencias.mjs']);
 
+}
 // MANIFIESTO.json con SHA-256.
 const archivos = readdirSync(EVID, { recursive: true }).map(String).filter(n => statSync(join(EVID, n)).isFile() && n !== 'MANIFIESTO.json').sort();
 const verif = JSON.parse(readFileSync(join(EVID, 'verificacion_evidencias.json'), 'utf8'));
 const secretos = verif.controles.find(c => c.control.startsWith('Sin claves'));
 const manifiesto = {
   generado: 'node scripts/generar_evidencias.mjs', node: process.versions.node, plataforma: process.platform,
-  pasos: resumen,
+  pasos: soloManifiesto ? JSON.parse(readFileSync(join(EVID, 'MANIFIESTO.json'), 'utf8')).pasos : resumen,
   controlSecretos: { ok: secretos?.ok ?? false, detalle: secretos?.detalle ?? '', nota: 'Las claves de las cuentas de desarrollo, el mnemónico y el token de la pasarela no se escriben en las evidencias.' },
   archivos: archivos.map(n => ({ archivo: relative(EVID, join(EVID, n)).replaceAll('\\', '/'), bytes: statSync(join(EVID, n)).size,
     sha256: createHash('sha256').update(readFileSync(join(EVID, n))).digest('hex') })),
