@@ -4,20 +4,20 @@
 [OK] limiteGlobal añadido al final (slot 5) (limiteGlobal@5:0:t_uint256)
 [OK] almacenamiento.json coincide con el incluido en demostracion.json
 [OK] recibos.json pertenece a la misma ejecución que demostracion.json
-[OK] Proxy de U03 (resultados) igual al proxy de la demostración (0x2F5cAE5e4c7b29BA45b7c2F99325773aFdC128f0)
+[OK] Proxy de U03 (resultados) igual al proxy de la demostración (0x2B9E3107aD8E33b7ad1Fcf2A52F9E674F2519BfE)
 [OK] Bloques estrictamente crecientes (4,5,6,7,8,9,10,12,13,14,15)
 [OK] Revertidos: status 0, gas > 0 y 0 logs
 [OK] Aceptados: status 1 y al menos un log
 [OK] Eventos de registro con cantidades 600, 700, 600, 100
 [OK] Acumulados emitidos 600, 1300, 1900, 2000
 [OK] Registros V2 en un día UTC posterior a los de V1 (20738,20738,20739,20739)
-[OK] Dirección del proxy conservada (0x2F5cAE5e4c7b29BA45b7c2F99325773aFdC128f0)
-[OK] Slot ERC1967 de implementación cambia (f0e6f9ac8944fdfbf87d148db609497182e31028 -> eab707e810ee916e75b09e51b5cda2d47b80f716)
+[OK] Dirección del proxy conservada (0x2B9E3107aD8E33b7ad1Fcf2A52F9E674F2519BfE)
+[OK] Slot ERC1967 de implementación cambia (14a710d35dc54f5fef28bd2be9328e95fa267da9 -> b8ebeeb338cd736f0c32bf6f7d3e3b9b7bebec6b)
 [OK] Versión V1 -> V2
 [OK] Total, límites y slots 0-4 conservados tras actualizar (total 1300, unitario 800, diario 1400)
 [OK] Slot 5 pasa de 0 a 2000 (limiteGlobal)
 [OK] Antes de la frontera 1900 y final exactamente 2000
 [OK] Contrato reanudado al final
-[OK] Sin claves privadas, mnemónicos ni tokens en evidencias/ (18 archivos revisados)
+[OK] Sin claves privadas, mnemónicos ni tokens en evidencias/ (20 archivos revisados)
 
 Controles de coherencia: 21/21

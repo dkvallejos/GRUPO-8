@@ -34,7 +34,7 @@
     {
       "control": "Proxy de U03 (resultados) igual al proxy de la demostración",
       "ok": true,
-      "detalle": "0x2F5cAE5e4c7b29BA45b7c2F99325773aFdC128f0"
+      "detalle": "0x2B9E3107aD8E33b7ad1Fcf2A52F9E674F2519BfE"
     },
     {
       "control": "Bloques estrictamente crecientes",
@@ -65,12 +65,12 @@
     {
       "control": "Dirección del proxy conservada",
       "ok": true,
-      "detalle": "0x2F5cAE5e4c7b29BA45b7c2F99325773aFdC128f0"
+      "detalle": "0x2B9E3107aD8E33b7ad1Fcf2A52F9E674F2519BfE"
     },
     {
       "control": "Slot ERC1967 de implementación cambia",
       "ok": true,
-      "detalle": "f0e6f9ac8944fdfbf87d148db609497182e31028 -> eab707e810ee916e75b09e51b5cda2d47b80f716"
+      "detalle": "14a710d35dc54f5fef28bd2be9328e95fa267da9 -> b8ebeeb338cd736f0c32bf6f7d3e3b9b7bebec6b"
     },
     {
       "control": "Versión V1 -> V2",

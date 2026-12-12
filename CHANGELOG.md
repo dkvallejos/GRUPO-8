@@ -2,7 +2,7 @@
 
 Grupo 8: Cevallos Toro, Henry Paul; Sandoval Robayo, Erick Fabian; Vallejos Tapia, Diana Carolina.
 
-Base: repositorio inicial del docente (commits "Cargando el Repo" y "Modificando ReadME"). Estado inicial comprobado: diagnóstico correcto, 8/8 pruebas base, 6/40 comprobaciones, 34 pendientes, 0 errores (`evidencias/registros/estado_inicial_6de40.txt`).
+Base: archivo del taller `semana2-seguridad-blockchain-main.zip`, idéntico al repositorio inicial del docente (commits "Cargando el Repo" y "Modificando ReadME"). Estado inicial comprobado: diagnóstico correcto, 8/8 pruebas base, 6/40 comprobaciones, 34 pendientes, 0 errores (`evidencias/registros/estado_inicial_6de40.txt`).
 
 | # | Commit | Archivos | Cambio | Comprobación después del cambio |
 |---:|---|---|---|---|
@@ -14,5 +14,7 @@ Base: repositorio inicial del docente (commits "Cargando el Repo" y "Modificando
 | 6 | Script de verificación de coherencia y secretos en las evidencias | `scripts/verificar_evidencias.mjs` (nuevo) | Revisa que los cuatro JSON sean de la misma sesión, los recibos, el estado y que no haya claves ni tokens | 21/21 |
 | 7 | Evidencias de una misma ejecución: 40/40 comprobaciones y 48/48 pruebas | `evidencias/` | Copia de `salidas/` de la corrida completa, parciales por grupo y registros de consola | 40/40 y 48/48 |
 | 8 | Informe, matriz, registro de cambios y corrección del README | `docs/INFORME.md`, `docs/MATRIZ.md`, `docs/VERIFICACION.md`, `README.md`, `CHANGELOG.md` | Informe completo; corrección del nombre de carpeta al clonar; estado resuelto en VERIFICACION | — |
+| 9 | Integrantes del Grupo 8 | `docs/INFORME.md`, `README.md`, `docs/MATRIZ.md`, `CHANGELOG.md` | Encabezado con integrantes; informe en plural | — |
+| 10 | Evidencias regeneradas sobre el zip del taller | `evidencias/` | Nueva corrida completa sobre la base del taller; cambian direcciones y hashes, se mantienen status, gas, bloques y totales | 40/40, 48/48, 21/21 |
 
 No se modificaron nombres de funciones, parámetros, variables, orden del almacenamiento, modificadores, pruebas, datos ni versiones de dependencias.

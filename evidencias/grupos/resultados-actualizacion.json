@@ -21,13 +21,13 @@
       "estado": "OK",
       "evidencia": {
         "antes": {
-          "proxy": "0x7c81eB90DCCb9951Ea10d0feD30B4412A1F1815c",
+          "proxy": "0xd16666c61C9434aF3FD2D5727C882381Ab33783A",
           "version": "V1",
           "total": "1300",
           "limiteOperacion": "800",
           "limiteDiario": "1400",
           "pausado": false,
-          "implementacionSlot": "0x0000000000000000000000008d9d637a8e665d166d3f6629261a0ed1c1a9d91a",
+          "implementacionSlot": "0x000000000000000000000000b91a169b70b92d073af6f7126059055c3266a653",
           "slots": [
             "0x0000000000000000000000000000000000000000000000000000000000000514",
             "0x0000000000000000000000000000000000000000000000000000000000000320",
@@ -38,13 +38,13 @@
           ]
         },
         "despues": {
-          "proxy": "0x7c81eB90DCCb9951Ea10d0feD30B4412A1F1815c",
+          "proxy": "0xd16666c61C9434aF3FD2D5727C882381Ab33783A",
           "version": "V2",
           "total": "1300",
           "limiteOperacion": "800",
           "limiteDiario": "1400",
           "pausado": true,
-          "implementacionSlot": "0x0000000000000000000000004aa4ea3307ca8f6c5a8e6503fe0a8a01220a78a5",
+          "implementacionSlot": "0x000000000000000000000000d111fa24719f5d1b9875587b35535f4408e7b474",
           "slots": [
             "0x0000000000000000000000000000000000000000000000000000000000000514",
             "0x0000000000000000000000000000000000000000000000000000000000000320",

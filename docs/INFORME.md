@@ -12,6 +12,8 @@ Fecha: 12 de diciembre de 2026
 Versión de Node.js: 24.24.0 (npm ci --ignore-scripts con el package-lock.json entregado)
 Identificador de entrega o commit: último commit de la rama principal; las evidencias están en el commit "Evidencias de una misma ejecución: 40/40 comprobaciones y 48/48 pruebas" (ver `CHANGELOG.md` y `git log`).
 
+Base de trabajo: el archivo del taller `semana2-seguridad-blockchain-main.zip` (36 archivos, idénticos al repositorio inicial del docente). Sobre esa base se aplicaron las siete tareas y se regeneraron las evidencias.
+
 Resultado global: **40/40 comprobaciones del caso**, **48/48 pruebas automáticas** (8 base + 40 del caso) y **21/21 controles de coherencia** sobre las evidencias. Estado inicial antes de nuestros cambios: 6/40 comprobaciones, 34 pendientes y 0 errores (`evidencias/registros/estado_inicial_6de40.txt`).
 
 ## Arquitectura y alcance
@@ -65,7 +67,7 @@ No modificamos nombres, parámetros, variables, orden de almacenamiento, modific
 
 ## Evidencias
 
-Todas las evidencias de `evidencias/` vienen de **una misma ejecución** (`node scripts/ejecutar.mjs`), comprobado por `scripts/verificar_evidencias.mjs` (proxy `0x2F5c…28f0` igual en `resultados.json > U03` y en `demostracion.json`; `recibos.json` idéntico a `demostracion.recibos`).
+Todas las evidencias de `evidencias/` vienen de **una misma ejecución** (`node scripts/ejecutar.mjs`), comprobado por `scripts/verificar_evidencias.mjs` (proxy `0x2B9E…9BfE` igual en `resultados.json > U03` y en `demostracion.json`; `recibos.json` idéntico a `demostracion.recibos`).
 
 | Requisito | Comando o prueba | Esperado | Obtenido | Archivo y lectura del resultado |
 |---|---|---|---|---|
@@ -75,7 +77,7 @@ Todas las evidencias de `evidencias/` vienen de **una misma ejecución** (`node 
 | Fronteras unitarias y diarias | C04 a C10 | 0, vacía, 801 y repetida rechazadas; 800 aceptada; 1.400 exacto aceptado y 1 más rechazado | Todas OK | `registros/grupo_contrato.txt` |
 | RPC autorizado y rechazado | P01 a P04, H01 a H04 | 200 con credencial, origen y método; 401/403/429 en los demás | H01 chainId 31337; H02 401; H03 200, 200, 429; P04 bloquea `admin_peers`, `personal_unlockAccount`, `eth_sendTransaction` | `registros/grupo_rpc.txt`, `grupos/resultados-rpc.json` |
 | Dependencia no admitida | D02 a D06 | `false` para prueba falsa, dominio, nonce 10, edad 61, fuentes repetidas o desconocidas | Todas OK; D01 (nonce 11, edad 10, fuenteA+fuenteB) `true` | `registros/grupo_dependencias.txt` |
-| Preservación del storage y roles | U01, U03 y demostración | Prefijo slots 0 a 4 igual; `limiteGlobal` en slot 5; misma dirección y código del proxy; roles y referencias conservados; slot ERC1967 cambia | Slots 0 a 2 = `0x514` (1.300), `0x320` (800), `0x578` (1.400) antes y después; slot 5 pasa de 0 a `0x7d0` (2.000); implementación `…f0e6f9ac…` → `…eab707e8…` | `almacenamiento.json`, `demostracion.json > antesActualizacion / despuesActualizacion` |
+| Preservación del storage y roles | U01, U03 y demostración | Prefijo slots 0 a 4 igual; `limiteGlobal` en slot 5; misma dirección y código del proxy; roles y referencias conservados; slot ERC1967 cambia | Slots 0 a 2 = `0x514` (1.300), `0x320` (800), `0x578` (1.400) antes y después; slot 5 pasa de 0 a `0x7d0` (2.000); implementación `…14a710d3…` → `…b8ebeeb3…` | `almacenamiento.json`, `demostracion.json > antesActualizacion / despuesActualizacion` |
 | Frontera global exacta | U06 a U08 y demostración | Día nuevo: 800 rechazado (2.100), 600 aceptado (1.900), 100 aceptado (2.000), 1 rechazado | Bloques 12 (status 0), 13 (status 1, acumulado 1.900), 14 (status 1, acumulado 2.000), 15 (status 0). Final total 2.000 | `recibos.json` etapas 8 a 11; `demostracion.json > final.total = 2000` |
 
 ### Lectura de los recibos de la demostración final
@@ -164,8 +166,8 @@ Para comprobar que el control realmente detecta algo hicimos dos pruebas negativ
 - **Herencia y layout:** V2 hereda de V1 y agrega `limiteGlobal` al final. `almacenamiento.json` muestra `totalProcesado@0`, `limitePorOperacion@1`, `limiteDiario@2`, `procesadoPorDia@3`, `referencias@4` idénticos en etiqueta, slot, offset y tipo, y `limiteGlobal@5`. Las variables de OpenZeppelin 5 (roles, pausa, inicialización) usan almacenamiento con espacio de nombres (ERC-7201), por eso no ocupan los slots 0 a 5.
 - **Permiso:** `_checkRole(ACTUALIZADOR)` + `_requirePaused()` (U02).
 - **Secuencia demostrada (bloques 7 a 10):** seguridad pausa → actualizador ejecuta `upgradeToAndCall(V2, 0x)` → administrador `initializeV2(2000)` en pausa → seguridad reanuda.
-- **Qué se conserva (U03 y demostración):** dirección `0x2F5c…28f0`, código del proxy (`eth_getCode` igual), total 1.300, límites 800 y 1.400, `procesadoPorDia` del día, referencia `BASE-1`, roles OPERADOR y ACTUALIZADOR.
-- **Qué cambia:** el slot ERC1967 `0x3608…2bbc` pasa de `…f0e6f9ac…` a `…eab707e8…`, y el slot 5 de 0 a 2.000.
+- **Qué se conserva (U03 y demostración):** dirección `0x2B9E…9BfE`, código del proxy (`eth_getCode` igual), total 1.300, límites 800 y 1.400, `procesadoPorDia` del día, referencia `BASE-1`, roles OPERADOR y ACTUALIZADOR.
+- **Qué cambia:** el slot ERC1967 `0x3608…2bbc` pasa de `…14a710d3…` a `…b8ebeeb3…`, y el slot 5 de 0 a 2.000.
 - **Conservar dirección no es conservar estado:** la dirección se mantiene siempre que se use el proxy, incluso si la nueva implementación es incompatible. Si V2 hubiera insertado `limiteGlobal` antes de `totalProcesado`, la dirección sería la misma pero `limiteGlobal` leería 1.300 y todo se desplazaría. Por eso se compara el layout y además se verifican valores (slots 0 a 4 iguales antes y después).
 - **Cuándo detener o mantener la pausa:** layout incompatible; cualquier prueba de regresión fallida; el slot de implementación no coincide con el hash aprobado del bytecode; `initializeV2` revierte o se configuró un valor distinto al aprobado; cambia algún rol; o aparece una operación inesperada durante la ventana. En esos casos el contrato debe quedar pausado hasta que el comité decida.
 
