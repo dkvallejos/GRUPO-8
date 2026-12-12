@@ -1,0 +1,194 @@
+{
+  "generado": "node scripts/generar_evidencias.mjs",
+  "node": "24.24.0",
+  "plataforma": "linux",
+  "pasos": [
+    {
+      "paso": "01_version",
+      "comando": "node --version",
+      "codigoSalida": 0
+    },
+    {
+      "paso": "02_diagnostico",
+      "comando": "node scripts/diagnostico.mjs",
+      "codigoSalida": 0
+    },
+    {
+      "paso": "03_pruebas_base",
+      "comando": "node --test test/base.test.mjs",
+      "codigoSalida": 0
+    },
+    {
+      "paso": "04_grupo_red",
+      "comando": "node scripts/ejecutar.mjs --grupo=red",
+      "codigoSalida": 0
+    },
+    {
+      "paso": "05_grupo_rpc",
+      "comando": "node scripts/ejecutar.mjs --grupo=rpc",
+      "codigoSalida": 0
+    },
+    {
+      "paso": "06_grupo_dependencias",
+      "comando": "node scripts/ejecutar.mjs --grupo=dependencias",
+      "codigoSalida": 0
+    },
+    {
+      "paso": "07_grupo_contrato",
+      "comando": "node scripts/ejecutar.mjs --grupo=contrato",
+      "codigoSalida": 0
+    },
+    {
+      "paso": "08_grupo_actualizacion",
+      "comando": "node scripts/ejecutar.mjs --grupo=actualizacion",
+      "codigoSalida": 0
+    },
+    {
+      "paso": "09_ejecucion_completa",
+      "comando": "node scripts/ejecutar.mjs",
+      "codigoSalida": 0
+    },
+    {
+      "paso": "10_pruebas_48",
+      "comando": "node --test test/base.test.mjs test/actividad.test.mjs",
+      "codigoSalida": 0
+    },
+    {
+      "paso": "11_complementarias",
+      "comando": "node scripts/complementarias.mjs",
+      "codigoSalida": 0
+    },
+    {
+      "paso": "12_verificacion_evidencias",
+      "comando": "node scripts/verificar_evidencias.mjs",
+      "codigoSalida": 0
+    }
+  ],
+  "controlSecretos": {
+    "ok": true,
+    "detalle": "22 archivos revisados",
+    "nota": "Las claves de las cuentas de desarrollo, el mnemónico y el token de la pasarela no se escriben en las evidencias."
+  },
+  "archivos": [
+    {
+      "archivo": "LECTURA.md",
+      "bytes": 2705,
+      "sha256": "3a2ec8834ebafdf6bce87c6ce186bfa64eab09f71fd56f05cade2e0759adb587"
+    },
+    {
+      "archivo": "almacenamiento.json",
+      "bytes": 2290,
+      "sha256": "36c4b6369d28c38f4de1b0b98473324999f382a878a65c6eb412e6fff40b077a"
+    },
+    {
+      "archivo": "complementarias.json",
+      "bytes": 4975,
+      "sha256": "0f6737f3353f7af43bd11961b229de8f3cd10d6662fcd6bc5401dd669b4157f5"
+    },
+    {
+      "archivo": "consola/01_version.txt",
+      "bytes": 51,
+      "sha256": "31e0a12b7efde8f7efd17b57c2303cafadf19a967b233d258b05792b65e37c4f"
+    },
+    {
+      "archivo": "consola/02_diagnostico.txt",
+      "bytes": 315,
+      "sha256": "5ff9bd5724b75c2610a1124f961a6c4ec9160a38c50de174032f03a3020a2ba3"
+    },
+    {
+      "archivo": "consola/03_pruebas_base.txt",
+      "bytes": 674,
+      "sha256": "555682d70581fa02454d7e82fe2149cf2742c8b26f542d0e585d82e2600c48f0"
+    },
+    {
+      "archivo": "consola/04_grupo_red.txt",
+      "bytes": 286,
+      "sha256": "1503d2e9d822bd6bb000888944de062f5ae3e5d515c399a9793fa663330efb61"
+    },
+    {
+      "archivo": "consola/05_grupo_rpc.txt",
+      "bytes": 452,
+      "sha256": "7bb06ed00f056fccdb233527c04f9f8e607007169e69d3524264efc92b1e7696"
+    },
+    {
+      "archivo": "consola/06_grupo_dependencias.txt",
+      "bytes": 327,
+      "sha256": "762bbd1e4a9de82af0efc844a92c8e1d09215b0bda7762ae12796f75d14b5410"
+    },
+    {
+      "archivo": "consola/07_grupo_contrato.txt",
+      "bytes": 702,
+      "sha256": "46a5fb08f32682317dd42da3320fabf0cc7b4f9b5f4d6b207eef570f6d9615a3"
+    },
+    {
+      "archivo": "consola/08_grupo_actualizacion.txt",
+      "bytes": 629,
+      "sha256": "e4cd1e8da8495fbcb7a6f0c3d41b830d151ddd73aa89b1ed5dcd7608e901d971"
+    },
+    {
+      "archivo": "consola/09_ejecucion_completa.txt",
+      "bytes": 2022,
+      "sha256": "59f4fe5a286149446f32b9ee27f5bd17483bd8e8994bc5e537315d82e40ed3c1"
+    },
+    {
+      "archivo": "consola/10_pruebas_48.txt",
+      "bytes": 3088,
+      "sha256": "15b285f3051ba6add11f9acb806b000fcc5e3fa87079533fe223929894ea52cf"
+    },
+    {
+      "archivo": "consola/11_complementarias.txt",
+      "bytes": 2260,
+      "sha256": "d50731ec398164d5060a32cf665c7ae597b0465904880d2befb97cd52cf1a097"
+    },
+    {
+      "archivo": "consola/12_verificacion_evidencias.txt",
+      "bytes": 1738,
+      "sha256": "c840b0d7a621231ce10aa1945047bf687254e6949a96b82c8a8225e46332a8ef"
+    },
+    {
+      "archivo": "demostracion.json",
+      "bytes": 11742,
+      "sha256": "ef3b8b1d2b5825e45203f7b86f4e71e1deeec090a544ad160469381537f15ed0"
+    },
+    {
+      "archivo": "grupos/resultados-actualizacion.json",
+      "bytes": 3264,
+      "sha256": "252a3fdaf61f4b03514a8cab36e69216023f0100f58542e8158bd9a33f278057"
+    },
+    {
+      "archivo": "grupos/resultados-contrato.json",
+      "bytes": 2011,
+      "sha256": "f520282d05213be6d707e1b760b25c1431a3027f97fc5f047bfb2a20577407eb"
+    },
+    {
+      "archivo": "grupos/resultados-dependencias.json",
+      "bytes": 947,
+      "sha256": "c69e7c6e5c9460a23486626e8abfaa3af0af3933a6f504e6f7a8e8d6c0de812f"
+    },
+    {
+      "archivo": "grupos/resultados-red.json",
+      "bytes": 725,
+      "sha256": "d4b7f7e8f495fbf5358b808cf2e3fb5e03834577ca83dbb3f759e2993493fdb0"
+    },
+    {
+      "archivo": "grupos/resultados-rpc.json",
+      "bytes": 1163,
+      "sha256": "720a1e28a2d764577f449b10a04195a07685d70f60d91a550e345a5607407897"
+    },
+    {
+      "archivo": "recibos.json",
+      "bytes": 5626,
+      "sha256": "479bb1a462f4e6e4892bdbdd43fe243bb33a4d67b9e4a12c7d1011164e5d4f9c"
+    },
+    {
+      "archivo": "resultados.json",
+      "bytes": 7058,
+      "sha256": "22645afdd342a4b34347a2dbfdaef3bb20da8a7df816428663c46d50198120ba"
+    },
+    {
+      "archivo": "verificacion_evidencias.json",
+      "bytes": 4734,
+      "sha256": "924c22a0b11f505a04b06d9e2abe3d4b49fa413d49731b8a45a581cf363893d1"
+    }
+  ]
+}

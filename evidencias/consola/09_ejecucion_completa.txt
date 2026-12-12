@@ -1,3 +1,5 @@
+$ node scripts/ejecutar.mjs
+
 [OK] R01 indicadores de riesgo elevado
 [OK] R02 escenario con controles aplicados
 [OK] R03 el indicador PoW no se aplica a otro modelo
@@ -41,3 +43,5 @@
 
 Comprobaciones correctas: 40/40
 Demostración final: versión V2; total 2000.
+
+[código de salida: 0]

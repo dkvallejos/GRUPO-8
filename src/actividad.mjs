@@ -9,6 +9,8 @@ export function analizarRiesgos(escenario) {
   const pesoPorOperador = new Map();
   let pesoTotal = 0;
   for (const { operador, peso } of escenario.poder) {
+    // Un peso negativo o no numérico falsearía la proporción: se rechaza la entrada.
+    if (typeof peso !== 'number' || !Number.isFinite(peso) || peso < 0) throw new TypeError('Peso de cómputo inválido.');
     pesoPorOperador.set(operador, (pesoPorOperador.get(operador) ?? 0) + peso);
     pesoTotal += peso;
   }
@@ -35,6 +37,8 @@ export function analizarRiesgos(escenario) {
 export function autorizarRPC(solicitud, politica) {
   // 1) Credencial: comparación en tiempo constante. timingSafeEqual exige igual longitud,
   //    por eso primero se comparan longitudes (una longitud distinta ya es un rechazo).
+  // Una política sin token fallaría abierta (bastaría enviar "Bearer "): se rechaza.
+  if (typeof politica.token !== 'string' || politica.token.length === 0) return { permitido: false, codigo: 401 };
   const esperada = Buffer.from(`Bearer ${politica.token}`, 'utf8');
   const recibida = Buffer.from(String(solicitud.autorizacion ?? ''), 'utf8');
   const credencialOk = recibida.length === esperada.length && timingSafeEqual(recibida, esperada);
@@ -63,7 +67,10 @@ export function validarDependencia(mensaje, politica) {
   const edad = mensaje.edadSegundos;
   if (!Number.isSafeInteger(edad) || edad < 0 || edad > politica.maxEdadSegundos) return false;
 
-  // Fuentes: al menos dos identificadores distintos y todos dentro de la lista permitida.
-  if (!Array.isArray(mensaje.fuentes) || new Set(mensaje.fuentes).size < 2) return false;
+  // Fuentes: al menos dos identificadores distintos, sin repeticiones y todos permitidos.
+  // Una lista como [A, B, A] se rechaza porque infla el recuento aparente de fuentes.
+  if (!Array.isArray(mensaje.fuentes)) return false;
+  const distintas = new Set(mensaje.fuentes);
+  if (distintas.size < 2 || distintas.size !== mensaje.fuentes.length) return false;
   return mensaje.fuentes.every(f => politica.fuentesPermitidas.includes(f));
 }

@@ -1,3 +1,5 @@
+$ node scripts/ejecutar.mjs --grupo=rpc
+
 [OK] P01 consulta autorizada
 [OK] P02 credencial incorrecta
 [OK] P03 origen fuera de política
@@ -8,3 +10,5 @@
 [OK] H04 eth_call consulta el acumulado sin escribir
 
 Comprobaciones correctas: 8/8
+
+[código de salida: 0]

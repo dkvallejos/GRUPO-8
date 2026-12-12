@@ -17,8 +17,10 @@
 > node scripts/ejecutar.mjs --grupo=actualizacion # 9/9
 > node scripts/ejecutar.mjs                       # 40/40 + demostración V2, total 2000
 > node --test test/*.test.mjs                     # 48/48
-> # copiar salidas/{resultados,almacenamiento,demostracion,recibos}.json a evidencias/ y luego:
+> # o bien, en un solo paso, generar_evidencias.mjs (abajo). Para verificar:
 > node scripts/verificar_evidencias.mjs           # 21/21 controles de coherencia y secretos
+> node scripts/complementarias.mjs                # 41/41 comprobaciones complementarias (sin EVM)
+> node scripts/generar_evidencias.mjs             # todo en una sesión → evidencias/ (consola, LECTURA, MANIFIESTO)
 > ```
 >
 > Las direcciones, hashes y gas pueden variar entre corridas; lo que debe repetirse son los resultados (status, rechazos, totales y fronteras).

@@ -1,0 +1,47 @@
+$ node scripts/complementarias.mjs
+
+[OK] T1-01 51/49 entre dos operadores activa POW_MAYORITARIO
+[OK] T1-02 mayoría repartida en tres identidades del mismo operador
+[OK] T1-03 modelo PoS con 55 % no se etiqueta como mayoría PoW
+[OK] T1-04 peso total cero no produce división ni indicador
+[OK] T1-05 un único validador no es concentración de identidades
+[OK] T1-06 dos validadores del mismo operador sí son concentración
+[OK] T1-07 lista de pares vacía equivale a sin diversidad
+[OK] T1-08 confirmaciones por encima de la política no activan indicador
+[OK] T1-09 resultado ordenado alfabéticamente
+[OK] T1-10 peso negativo o no numérico se rechaza
+[OK] T2 método objetivo eth_chainId → 200
+[OK] T2 método objetivo eth_blockNumber → 200
+[OK] T2 método objetivo eth_call → 200
+[OK] T2 método objetivo eth_getTransactionReceipt → 200
+[OK] T2 método del inventario inicial eth_sendTransaction → 403
+[OK] T2 método del inventario inicial admin_peers → 403
+[OK] T2 método del inventario inicial personal_unlockAccount → 403
+[OK] T2 sin cabecera de autorización → 401
+[OK] T2 token sin prefijo Bearer → 401
+[OK] T2 prefijo en minúsculas (bearer) → 401
+[OK] T2 token de igual longitud pero distinto → 401
+[OK] T2 credencial errónea y origen ajeno → 401 (la credencial va primero)
+[OK] T2 origen con barra final → 403
+[OK] T2 sin origen → 403
+[OK] T2 política con token vacío falla cerrada → 401
+[OK] T3-01 entrada válida de referencia → true
+[OK] T3-02 nonce decimal 11.5 → false
+[OK] T3-03 nonce en texto '11' → false
+[OK] T3-04 nonce anterior (9) → false
+[OK] T3-05 nonce fuera de entero seguro → false
+[OK] T3-06 edad negativa (−1) → false
+[OK] T3-07 edad exactamente 60 s → true
+[OK] T3-08 edad 0 s → true
+[OK] T3-09 edad decimal 10.5 → false
+[OK] T3-10 pruebaValida 'true' (texto) → false
+[OK] T3-11 pruebaValida 1 → false
+[OK] T3-12 fuentes [A, B, A] → false (repetición infla el recuento)
+[OK] T3-13 tres fuentes distintas permitidas → true
+[OK] T3-14 una sola fuente → false
+[OK] T3-15 fuentes no es arreglo → false
+[OK] T3-16 dominio con mayúsculas distintas → false
+
+Comprobaciones complementarias: 41/41 (tarea 1: 10, tarea 2: 15, tarea 3: 16)
+
+[código de salida: 0]

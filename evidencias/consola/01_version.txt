@@ -1,0 +1,5 @@
+$ node --version
+
+v24.24.0
+
+[código de salida: 0]

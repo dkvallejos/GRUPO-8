@@ -1,3 +1,5 @@
+$ node scripts/ejecutar.mjs --grupo=contrato
+
 [OK] C01 transacción cambia storage y emite evento con gas
 [OK] C02 consulta view no genera bloque ni modifica storage
 [OK] C03 cuenta sin rol no registra
@@ -13,3 +15,5 @@
 [OK] C13 inicialización única y bloqueo de la implementación
 
 Comprobaciones correctas: 13/13
+
+[código de salida: 0]

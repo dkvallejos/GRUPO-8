@@ -1,3 +1,5 @@
+$ node scripts/ejecutar.mjs --grupo=dependencias
+
 [OK] D01 entrada externa cumple la política
 [OK] D02 ausencia de prueba admitida
 [OK] D03 dominio de origen incorrecto
@@ -6,3 +8,5 @@
 [OK] D06 fuentes repetidas o no admitidas
 
 Comprobaciones correctas: 6/6
+
+[código de salida: 0]

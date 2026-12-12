@@ -1,4 +1,8 @@
+$ node scripts/diagnostico.mjs
+
 Entorno correcto: Node.js 24.24.0; caso CacaoAndes.
 Compilación: 0.8.30+commit.73712a01.Emscripten.clang; objetivo EVM shanghai.
 Prefijo del almacenamiento compatible: true.
 Tres tareas JavaScript y cuatro tareas Solidity. En el autónomo están pendientes.
+
+[código de salida: 0]

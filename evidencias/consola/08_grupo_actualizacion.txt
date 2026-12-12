@@ -1,3 +1,5 @@
+$ node scripts/ejecutar.mjs --grupo=actualizacion
+
 [OK] U01 almacenamiento conserva el prefijo y añade límite global
 [OK] U02 actualización exige rol y pausa previa
 [OK] U03 actualización conserva dirección código del proxy estado y roles
@@ -9,3 +11,5 @@
 [OK] U09 V2 conserva controles unitarios diarios y de pausa
 
 Comprobaciones correctas: 9/9
+
+[código de salida: 0]

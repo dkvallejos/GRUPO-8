@@ -50,6 +50,8 @@ Grupo 8: Cevallos Toro, Henry Paul; Sandoval Robayo, Erick Fabian; Vallejos Tapi
 | Configuración V2 ≥ acumulado y fallo cerrado | `initializeV2` + Tarea 7 | Bloque 9 | U04, U05 | `grupos/resultados-actualizacion.json` |
 | Límite global 2.000 | Tarea 7 | U07, U08 (2.000 exacto) | U06 (2.100), U08 (+1) | `recibos.json` bloques 12 a 15 |
 | Regresión en V2 | Herencia V1 → V2 | U09 | U09 | `grupos/resultados-actualizacion.json` |
+| Casos borde de las tareas 1 a 3 | Tareas 1 a 3 | 41 complementarias | T1-10, T2 token vacío, T3-12 `[A, B, A]` | `complementarias.json` |
+| Salidas con comando y código de salida | `generar_evidencias.mjs` | 12/12 pasos | — | `evidencias/consola/`, `MANIFIESTO.json` |
 | Evidencias coherentes y sin secretos | `scripts/verificar_evidencias.mjs` | 21/21 | Pruebas negativas descritas en el informe | `verificacion_evidencias.json` |
 
 ## 3. Correspondencia con la rúbrica institucional (40 puntos)

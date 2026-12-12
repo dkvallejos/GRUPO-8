@@ -1,0 +1,217 @@
+{
+  "total": 41,
+  "correctas": 41,
+  "porTarea": {
+    "tarea1": 10,
+    "tarea2": 15,
+    "tarea3": 16
+  },
+  "resultados": [
+    {
+      "tarea": 1,
+      "caso": "T1-01 51/49 entre dos operadores activa POW_MAYORITARIO",
+      "estado": "OK"
+    },
+    {
+      "tarea": 1,
+      "caso": "T1-02 mayoría repartida en tres identidades del mismo operador",
+      "estado": "OK"
+    },
+    {
+      "tarea": 1,
+      "caso": "T1-03 modelo PoS con 55 % no se etiqueta como mayoría PoW",
+      "estado": "OK"
+    },
+    {
+      "tarea": 1,
+      "caso": "T1-04 peso total cero no produce división ni indicador",
+      "estado": "OK"
+    },
+    {
+      "tarea": 1,
+      "caso": "T1-05 un único validador no es concentración de identidades",
+      "estado": "OK"
+    },
+    {
+      "tarea": 1,
+      "caso": "T1-06 dos validadores del mismo operador sí son concentración",
+      "estado": "OK"
+    },
+    {
+      "tarea": 1,
+      "caso": "T1-07 lista de pares vacía equivale a sin diversidad",
+      "estado": "OK"
+    },
+    {
+      "tarea": 1,
+      "caso": "T1-08 confirmaciones por encima de la política no activan indicador",
+      "estado": "OK"
+    },
+    {
+      "tarea": 1,
+      "caso": "T1-09 resultado ordenado alfabéticamente",
+      "estado": "OK"
+    },
+    {
+      "tarea": 1,
+      "caso": "T1-10 peso negativo o no numérico se rechaza",
+      "estado": "OK"
+    },
+    {
+      "tarea": 2,
+      "caso": "T2 método objetivo eth_chainId → 200",
+      "estado": "OK"
+    },
+    {
+      "tarea": 2,
+      "caso": "T2 método objetivo eth_blockNumber → 200",
+      "estado": "OK"
+    },
+    {
+      "tarea": 2,
+      "caso": "T2 método objetivo eth_call → 200",
+      "estado": "OK"
+    },
+    {
+      "tarea": 2,
+      "caso": "T2 método objetivo eth_getTransactionReceipt → 200",
+      "estado": "OK"
+    },
+    {
+      "tarea": 2,
+      "caso": "T2 método del inventario inicial eth_sendTransaction → 403",
+      "estado": "OK"
+    },
+    {
+      "tarea": 2,
+      "caso": "T2 método del inventario inicial admin_peers → 403",
+      "estado": "OK"
+    },
+    {
+      "tarea": 2,
+      "caso": "T2 método del inventario inicial personal_unlockAccount → 403",
+      "estado": "OK"
+    },
+    {
+      "tarea": 2,
+      "caso": "T2 sin cabecera de autorización → 401",
+      "estado": "OK"
+    },
+    {
+      "tarea": 2,
+      "caso": "T2 token sin prefijo Bearer → 401",
+      "estado": "OK"
+    },
+    {
+      "tarea": 2,
+      "caso": "T2 prefijo en minúsculas (bearer) → 401",
+      "estado": "OK"
+    },
+    {
+      "tarea": 2,
+      "caso": "T2 token de igual longitud pero distinto → 401",
+      "estado": "OK"
+    },
+    {
+      "tarea": 2,
+      "caso": "T2 credencial errónea y origen ajeno → 401 (la credencial va primero)",
+      "estado": "OK"
+    },
+    {
+      "tarea": 2,
+      "caso": "T2 origen con barra final → 403",
+      "estado": "OK"
+    },
+    {
+      "tarea": 2,
+      "caso": "T2 sin origen → 403",
+      "estado": "OK"
+    },
+    {
+      "tarea": 2,
+      "caso": "T2 política con token vacío falla cerrada → 401",
+      "estado": "OK"
+    },
+    {
+      "tarea": 3,
+      "caso": "T3-01 entrada válida de referencia → true",
+      "estado": "OK"
+    },
+    {
+      "tarea": 3,
+      "caso": "T3-02 nonce decimal 11.5 → false",
+      "estado": "OK"
+    },
+    {
+      "tarea": 3,
+      "caso": "T3-03 nonce en texto '11' → false",
+      "estado": "OK"
+    },
+    {
+      "tarea": 3,
+      "caso": "T3-04 nonce anterior (9) → false",
+      "estado": "OK"
+    },
+    {
+      "tarea": 3,
+      "caso": "T3-05 nonce fuera de entero seguro → false",
+      "estado": "OK"
+    },
+    {
+      "tarea": 3,
+      "caso": "T3-06 edad negativa (−1) → false",
+      "estado": "OK"
+    },
+    {
+      "tarea": 3,
+      "caso": "T3-07 edad exactamente 60 s → true",
+      "estado": "OK"
+    },
+    {
+      "tarea": 3,
+      "caso": "T3-08 edad 0 s → true",
+      "estado": "OK"
+    },
+    {
+      "tarea": 3,
+      "caso": "T3-09 edad decimal 10.5 → false",
+      "estado": "OK"
+    },
+    {
+      "tarea": 3,
+      "caso": "T3-10 pruebaValida 'true' (texto) → false",
+      "estado": "OK"
+    },
+    {
+      "tarea": 3,
+      "caso": "T3-11 pruebaValida 1 → false",
+      "estado": "OK"
+    },
+    {
+      "tarea": 3,
+      "caso": "T3-12 fuentes [A, B, A] → false (repetición infla el recuento)",
+      "estado": "OK"
+    },
+    {
+      "tarea": 3,
+      "caso": "T3-13 tres fuentes distintas permitidas → true",
+      "estado": "OK"
+    },
+    {
+      "tarea": 3,
+      "caso": "T3-14 una sola fuente → false",
+      "estado": "OK"
+    },
+    {
+      "tarea": 3,
+      "caso": "T3-15 fuentes no es arreglo → false",
+      "estado": "OK"
+    },
+    {
+      "tarea": 3,
+      "caso": "T3-16 dominio con mayúsculas distintas → false",
+      "estado": "OK"
+    }
+  ],
+  "alcance": "Comprobaciones de funciones JavaScript sobre datos del caso; no ejecutan la EVM."
+}
