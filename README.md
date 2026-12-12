@@ -1,5 +1,26 @@
 # CacaoAndes Laboratorio autónomo de la semana 2
 
+> **Entrega resuelta.** Las siete tareas están completas: **40/40 comprobaciones del caso** y **48/48 pruebas automáticas** con Node.js 24.24.0. Las evidencias de una misma ejecución están en `evidencias/`, el informe en `docs/INFORME.md`, la matriz de requisitos, pruebas, evidencias y criterios en `docs/MATRIZ.md` y el registro de modificaciones en `CHANGELOG.md`.
+>
+> Reproducir en una copia limpia:
+>
+> ```sh
+> npm ci --ignore-scripts
+> node scripts/diagnostico.mjs
+> node --test test/base.test.mjs                 # 8/8
+> node scripts/ejecutar.mjs --grupo=red           # 4/4
+> node scripts/ejecutar.mjs --grupo=rpc           # 8/8
+> node scripts/ejecutar.mjs --grupo=dependencias  # 6/6
+> node scripts/ejecutar.mjs --grupo=contrato      # 13/13
+> node scripts/ejecutar.mjs --grupo=actualizacion # 9/9
+> node scripts/ejecutar.mjs                       # 40/40 + demostración V2, total 2000
+> node --test test/*.test.mjs                     # 48/48
+> # copiar salidas/{resultados,almacenamiento,demostracion,recibos}.json a evidencias/ y luego:
+> node scripts/verificar_evidencias.mjs           # 21/21 controles de coherencia y secretos
+> ```
+>
+> Las direcciones, hashes y gas pueden variar entre corridas; lo que debe repetirse son los resultados (status, rechazos, totales y fronteras).
+
 Autor: Iván Reyes. Evaluación: rúbrica institucional sobre 40 puntos.
 
 ## Propósito
@@ -116,14 +137,14 @@ Ejecuta el siguiente comando:
 git clone https://github.com/lobo087/semana2-seguridad-blockchain.git
 ```
 
-Esto descargará el repositorio y creará la carpeta `semana1-autonomo-cacaoandes`.
+Esto descargará el repositorio y creará la carpeta `semana2-seguridad-blockchain`.
 
 ### 4. Abrir el proyecto en VS Code
 
 Ingresa a la carpeta del proyecto:
 
 ```powershell
-cd s2-seguridad-blockchain
+cd semana2-seguridad-blockchain
 ```
 
 Abre el proyecto en Visual Studio Code:
