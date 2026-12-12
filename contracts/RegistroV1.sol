@@ -75,6 +75,8 @@ contract RegistroV1 is Initializable, AccessControlUpgradeable,
 
     function _authorizeUpgrade(address) internal override {
         // TAREA 6: actualizar requiere una identidad diferente del operador.
-        revert Pendiente("TAREA 6 authorizeUpgrade");
+        // El rol va primero para que una cuenta no autorizada reciba AccessControlUnauthorizedAccount.
+        _checkRole(ACTUALIZADOR);
+        _requirePaused();
     }
 }
