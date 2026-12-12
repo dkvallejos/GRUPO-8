@@ -16,6 +16,6 @@ Base: archivo del taller `semana2-seguridad-blockchain-main.zip`, idéntico al r
 | 8 | Informe, matriz, registro de cambios y corrección del README | `docs/INFORME.md`, `docs/MATRIZ.md`, `docs/VERIFICACION.md`, `README.md`, `CHANGELOG.md` | Informe completo; corrección del nombre de carpeta al clonar; estado resuelto en VERIFICACION | — |
 | 9 | Integrantes del Grupo 8 | `docs/INFORME.md`, `README.md`, `docs/MATRIZ.md`, `CHANGELOG.md` | Encabezado con integrantes; informe en plural | — |
 | 10 | Evidencias regeneradas sobre el zip del taller | `evidencias/` | Nueva corrida completa sobre la base del taller; cambian direcciones y hashes, se mantienen status, gas, bloques y totales | 40/40, 48/48, 21/21 |
-| 11 | Integración del material del taller | `material_referencia/`, `docs/INFORME.md`, `docs/MATRIZ.md` | Copias del enunciado, laboratorio MediRuta, demostraciones HTML e informe de la semana 1; sección que explica el uso de cada uno y la adaptación MediRuta → CacaoAndes | — |
+| 11 | Integración del material del taller y vista del entregable | `material_referencia/`, `docs/INFORME.md`, `docs/MATRIZ.md`, `docs/ENTREGABLE.html` | Copias del enunciado, laboratorio MediRuta, demostraciones HTML e informe de la semana 1; sección que explica el uso de cada uno y la adaptación MediRuta → CacaoAndes | — |
 
 No se modificaron nombres de funciones, parámetros, variables, orden del almacenamiento, modificadores, pruebas, datos ni versiones de dependencias.

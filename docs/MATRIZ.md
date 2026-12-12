@@ -18,7 +18,7 @@ Grupo 8: Cevallos Toro, Henry Paul; Sandoval Robayo, Erick Fabian; Vallejos Tapi
 | Procedimiento de cambio con responsables | `docs/INFORME.md` > Procedimiento de cambio | ✔ |
 | Dos mejoras sustentadas en resultados | `docs/INFORME.md` > Recomendación y mejoras | ✔ |
 | Registro de modificaciones o historial de commits | `CHANGELOG.md` y `git log` | ✔ |
-| Matriz de requisitos, pruebas y evidencias | este archivo | ✔ |
+| Matriz de requisitos, pruebas y evidencias | este archivo y la vista `docs/ENTREGABLE.html` | ✔ |
 | Sin node_modules, claves privadas ni credenciales | zip sin `node_modules/`; `evidencias/verificacion_evidencias.json` (control 21) | ✔ |
 | Controles demostrados vs. que requieren gobierno externo | `docs/INFORME.md` > Controles demostrados… | ✔ |
 | Integración de todo el material del taller (PDF, zip del taller, laboratorio MediRuta, demostraciones HTML, informe semana 1) | `material_referencia/`; `docs/INFORME.md` > Material utilizado | ✔ |
