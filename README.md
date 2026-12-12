@@ -1,5 +1,7 @@
 # CacaoAndes Laboratorio autónomo de la semana 2
 
+> **Entrega del Grupo 8** (Cevallos Toro, Henry Paul; Sandoval Robayo, Erick Fabian; Vallejos Tapia, Diana Carolina).
+>
 > **Entrega resuelta.** Las siete tareas están completas: **40/40 comprobaciones del caso** y **48/48 pruebas automáticas** con Node.js 24.24.0. Las evidencias de una misma ejecución están en `evidencias/`, el informe en `docs/INFORME.md`, la matriz de requisitos, pruebas, evidencias y criterios en `docs/MATRIZ.md` y el registro de modificaciones en `CHANGELOG.md`.
 >
 > Reproducir en una copia limpia:

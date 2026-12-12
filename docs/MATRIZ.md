@@ -1,5 +1,7 @@
 # Matriz de requisitos, pruebas, evidencias y criterios
 
+Grupo 8: Cevallos Toro, Henry Paul; Sandoval Robayo, Erick Fabian; Vallejos Tapia, Diana Carolina.
+
 ## 1. Entregables solicitados y dónde están
 
 | Entregable pedido en el enunciado | Archivo o carpeta | Estado |

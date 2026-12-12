@@ -1,6 +1,13 @@
 # Informe de la práctica de la semana 2
 
-Autor o integrantes: Carolina
+Maestría en Ciberseguridad, UIDE. Seguridad Blockchain y Smart Contracts, Semana 2.
+
+Grupo 8. Integrantes:
+
+1. Cevallos Toro, Henry Paul
+2. Sandoval Robayo, Erick Fabian
+3. Vallejos Tapia, Diana Carolina
+
 Fecha: 12 de diciembre de 2026
 Versión de Node.js: 24.24.0 (npm ci --ignore-scripts con el package-lock.json entregado)
 Identificador de entrega o commit: último commit de la rama principal; las evidencias están en el commit "Evidencias de una misma ejecución: 40/40 comprobaciones y 48/48 pruebas" (ver `CHANGELOG.md` y `git log`).

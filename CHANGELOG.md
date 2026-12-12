@@ -1,5 +1,7 @@
 # Registro de modificaciones
 
+Grupo 8: Cevallos Toro, Henry Paul; Sandoval Robayo, Erick Fabian; Vallejos Tapia, Diana Carolina.
+
 Base: repositorio inicial del docente (commits "Cargando el Repo" y "Modificando ReadME"). Estado inicial comprobado: diagnóstico correcto, 8/8 pruebas base, 6/40 comprobaciones, 34 pendientes, 0 errores (`evidencias/registros/estado_inicial_6de40.txt`).
 
 | # | Commit | Archivos | Cambio | Comprobación después del cambio |
