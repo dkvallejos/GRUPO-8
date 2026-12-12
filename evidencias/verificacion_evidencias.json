@@ -1,0 +1,194 @@
+{
+  "carpeta": "evidencias/",
+  "total": 21,
+  "correctos": 21,
+  "controles": [
+    {
+      "control": "40 comprobaciones del caso correctas",
+      "ok": true,
+      "detalle": "40/40, errores 0, pendientes 0"
+    },
+    {
+      "control": "Reparto por capa 4/8/6/13/9",
+      "ok": true,
+      "detalle": "{\"red\":4,\"rpc\":8,\"dependencias\":6,\"contrato\":13,\"actualizacion\":9}"
+    },
+    {
+      "control": "Prefijo de storage V1 conservado en V2",
+      "ok": true,
+      "detalle": "totalProcesado@0:0:t_uint256 | limitePorOperacion@1:0:t_uint256 | limiteDiario@2:0:t_uint256 | procesadoPorDia@3:0:t_mapping(t_uint256,t_uint256) | referencias@4:0:t_mapping(t_bytes32,t_bool)"
+    },
+    {
+      "control": "limiteGlobal añadido al final (slot 5)",
+      "ok": true,
+      "detalle": "limiteGlobal@5:0:t_uint256"
+    },
+    {
+      "control": "almacenamiento.json coincide con el incluido en demostracion.json",
+      "ok": true
+    },
+    {
+      "control": "recibos.json pertenece a la misma ejecución que demostracion.json",
+      "ok": true
+    },
+    {
+      "control": "Proxy de U03 (resultados) igual al proxy de la demostración",
+      "ok": true,
+      "detalle": "0x2F5cAE5e4c7b29BA45b7c2F99325773aFdC128f0"
+    },
+    {
+      "control": "Bloques estrictamente crecientes",
+      "ok": true,
+      "detalle": "4,5,6,7,8,9,10,12,13,14,15"
+    },
+    {
+      "control": "Revertidos: status 0, gas > 0 y 0 logs",
+      "ok": true
+    },
+    {
+      "control": "Aceptados: status 1 y al menos un log",
+      "ok": true
+    },
+    {
+      "control": "Eventos de registro con cantidades 600, 700, 600, 100",
+      "ok": true
+    },
+    {
+      "control": "Acumulados emitidos 600, 1300, 1900, 2000",
+      "ok": true
+    },
+    {
+      "control": "Registros V2 en un día UTC posterior a los de V1",
+      "ok": true,
+      "detalle": "20738,20738,20739,20739"
+    },
+    {
+      "control": "Dirección del proxy conservada",
+      "ok": true,
+      "detalle": "0x2F5cAE5e4c7b29BA45b7c2F99325773aFdC128f0"
+    },
+    {
+      "control": "Slot ERC1967 de implementación cambia",
+      "ok": true,
+      "detalle": "f0e6f9ac8944fdfbf87d148db609497182e31028 -> eab707e810ee916e75b09e51b5cda2d47b80f716"
+    },
+    {
+      "control": "Versión V1 -> V2",
+      "ok": true
+    },
+    {
+      "control": "Total, límites y slots 0-4 conservados tras actualizar",
+      "ok": true,
+      "detalle": "total 1300, unitario 800, diario 1400"
+    },
+    {
+      "control": "Slot 5 pasa de 0 a 2000 (limiteGlobal)",
+      "ok": true
+    },
+    {
+      "control": "Antes de la frontera 1900 y final exactamente 2000",
+      "ok": true
+    },
+    {
+      "control": "Contrato reanudado al final",
+      "ok": true
+    },
+    {
+      "control": "Sin claves privadas, mnemónicos ni tokens en evidencias/",
+      "ok": true,
+      "detalle": "18 archivos revisados"
+    }
+  ],
+  "recibos": [
+    {
+      "etapa": "registro V1 primera",
+      "bloque": 4,
+      "status": 1,
+      "gasUsado": 105537,
+      "logs": 1,
+      "cantidad": 600,
+      "acumulado": 600,
+      "diaUTC": 20738
+    },
+    {
+      "etapa": "registro V1 segunda",
+      "bloque": 5,
+      "status": 1,
+      "gasUsado": 71337,
+      "logs": 1,
+      "cantidad": 700,
+      "acumulado": 1300,
+      "diaUTC": 20738
+    },
+    {
+      "etapa": "rechazo del exceso diario",
+      "bloque": 6,
+      "status": 0,
+      "gasUsado": 40422,
+      "logs": 0
+    },
+    {
+      "etapa": "pausa",
+      "bloque": 7,
+      "status": 1,
+      "gasUsado": 51986,
+      "logs": 1
+    },
+    {
+      "etapa": "upgrade V2",
+      "bloque": 8,
+      "status": 1,
+      "gasUsado": 40013,
+      "logs": 1
+    },
+    {
+      "etapa": "configuración V2",
+      "bloque": 9,
+      "status": 1,
+      "gasUsado": 61915,
+      "logs": 1
+    },
+    {
+      "etapa": "reanudar",
+      "bloque": 10,
+      "status": 1,
+      "gasUsado": 30175,
+      "logs": 1
+    },
+    {
+      "etapa": "rechazo del exceso global",
+      "bloque": 12,
+      "status": 0,
+      "gasUsado": 44877,
+      "logs": 0
+    },
+    {
+      "etapa": "registro legítimo V2",
+      "bloque": 13,
+      "status": 1,
+      "gasUsado": 90891,
+      "logs": 1,
+      "cantidad": 600,
+      "acumulado": 1900,
+      "diaUTC": 20739
+    },
+    {
+      "etapa": "frontera global exacta",
+      "bloque": 14,
+      "status": 1,
+      "gasUsado": 73779,
+      "logs": 1,
+      "cantidad": 100,
+      "acumulado": 2000,
+      "diaUTC": 20739
+    },
+    {
+      "etapa": "rechazo después de frontera",
+      "bloque": 15,
+      "status": 0,
+      "gasUsado": 44865,
+      "logs": 0
+    }
+  ],
+  "alcance": "Revisión de coherencia sobre archivos de una misma sesión local. No sustituye la ejecución de las pruebas."
+}

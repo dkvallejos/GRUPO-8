@@ -1,0 +1,10 @@
+[OK] P01 consulta autorizada
+[OK] P02 credencial incorrecta
+[OK] P03 origen fuera de política
+[OK] P04 métodos administrativos y de escritura bloqueados
+[OK] H01 pasarela consulta el chainId de la EVM local
+[OK] H02 pasarela rechaza credencial incorrecta
+[OK] H03 límite de solicitudes de la sesión
+[OK] H04 eth_call consulta el acumulado sin escribir
+
+Comprobaciones correctas: 8/8

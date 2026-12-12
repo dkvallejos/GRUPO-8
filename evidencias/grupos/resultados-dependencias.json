@@ -1,0 +1,40 @@
+{
+  "caso": "CacaoAndes",
+  "total": 6,
+  "correctas": 6,
+  "pendientes": 0,
+  "errores": 0,
+  "resultados": [
+    {
+      "caso": "D01 entrada externa cumple la política",
+      "grupo": "dependencias",
+      "estado": "OK"
+    },
+    {
+      "caso": "D02 ausencia de prueba admitida",
+      "grupo": "dependencias",
+      "estado": "OK"
+    },
+    {
+      "caso": "D03 dominio de origen incorrecto",
+      "grupo": "dependencias",
+      "estado": "OK"
+    },
+    {
+      "caso": "D04 repetición de nonce",
+      "grupo": "dependencias",
+      "estado": "OK"
+    },
+    {
+      "caso": "D05 información vencida",
+      "grupo": "dependencias",
+      "estado": "OK"
+    },
+    {
+      "caso": "D06 fuentes repetidas o no admitidas",
+      "grupo": "dependencias",
+      "estado": "OK"
+    }
+  ],
+  "alcancePruebas": "Cada comprobación usa un snapshot que se revierte después; los recibos de la demostración final se guardan por separado."
+}

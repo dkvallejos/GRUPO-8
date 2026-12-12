@@ -1,0 +1,332 @@
+{
+  "caso": "CacaoAndes",
+  "chainId": "31337",
+  "almacenamiento": {
+    "compatible": true,
+    "original": [
+      {
+        "astId": 57,
+        "contract": "contracts/RegistroV1.sol:RegistroV1",
+        "label": "totalProcesado",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 59,
+        "contract": "contracts/RegistroV1.sol:RegistroV1",
+        "label": "limitePorOperacion",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 61,
+        "contract": "contracts/RegistroV1.sol:RegistroV1",
+        "label": "limiteDiario",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 65,
+        "contract": "contracts/RegistroV1.sol:RegistroV1",
+        "label": "procesadoPorDia",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_mapping(t_uint256,t_uint256)"
+      },
+      {
+        "astId": 69,
+        "contract": "contracts/RegistroV1.sol:RegistroV1",
+        "label": "referencias",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_mapping(t_bytes32,t_bool)"
+      }
+    ],
+    "siguiente": [
+      {
+        "astId": 57,
+        "contract": "contracts/RegistroV2.sol:RegistroV2",
+        "label": "totalProcesado",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 59,
+        "contract": "contracts/RegistroV2.sol:RegistroV2",
+        "label": "limitePorOperacion",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 61,
+        "contract": "contracts/RegistroV2.sol:RegistroV2",
+        "label": "limiteDiario",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 65,
+        "contract": "contracts/RegistroV2.sol:RegistroV2",
+        "label": "procesadoPorDia",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_mapping(t_uint256,t_uint256)"
+      },
+      {
+        "astId": 69,
+        "contract": "contracts/RegistroV2.sol:RegistroV2",
+        "label": "referencias",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_mapping(t_bytes32,t_bool)"
+      },
+      {
+        "astId": 350,
+        "contract": "contracts/RegistroV2.sol:RegistroV2",
+        "label": "limiteGlobal",
+        "offset": 0,
+        "slot": "5",
+        "type": "t_uint256"
+      }
+    ],
+    "alcance": "Comprobación del prefijo de variables del caso, no auditoría completa de upgrades."
+  },
+  "antesActualizacion": {
+    "proxy": "0x2F5cAE5e4c7b29BA45b7c2F99325773aFdC128f0",
+    "version": "V1",
+    "total": "1300",
+    "limiteOperacion": "800",
+    "limiteDiario": "1400",
+    "pausado": false,
+    "implementacionSlot": "0x000000000000000000000000f0e6f9ac8944fdfbf87d148db609497182e31028",
+    "slots": [
+      "0x0000000000000000000000000000000000000000000000000000000000000514",
+      "0x0000000000000000000000000000000000000000000000000000000000000320",
+      "0x0000000000000000000000000000000000000000000000000000000000000578",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "0x0000000000000000000000000000000000000000000000000000000000000000"
+    ]
+  },
+  "despuesActualizacion": {
+    "proxy": "0x2F5cAE5e4c7b29BA45b7c2F99325773aFdC128f0",
+    "version": "V2",
+    "total": "1300",
+    "limiteOperacion": "800",
+    "limiteDiario": "1400",
+    "pausado": false,
+    "implementacionSlot": "0x000000000000000000000000eab707e810ee916e75b09e51b5cda2d47b80f716",
+    "slots": [
+      "0x0000000000000000000000000000000000000000000000000000000000000514",
+      "0x0000000000000000000000000000000000000000000000000000000000000320",
+      "0x0000000000000000000000000000000000000000000000000000000000000578",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "0x00000000000000000000000000000000000000000000000000000000000007d0"
+    ]
+  },
+  "antesFrontera": {
+    "proxy": "0x2F5cAE5e4c7b29BA45b7c2F99325773aFdC128f0",
+    "version": "V2",
+    "total": "1900",
+    "limiteOperacion": "800",
+    "limiteDiario": "1400",
+    "pausado": false,
+    "implementacionSlot": "0x000000000000000000000000eab707e810ee916e75b09e51b5cda2d47b80f716",
+    "slots": [
+      "0x000000000000000000000000000000000000000000000000000000000000076c",
+      "0x0000000000000000000000000000000000000000000000000000000000000320",
+      "0x0000000000000000000000000000000000000000000000000000000000000578",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "0x00000000000000000000000000000000000000000000000000000000000007d0"
+    ]
+  },
+  "final": {
+    "proxy": "0x2F5cAE5e4c7b29BA45b7c2F99325773aFdC128f0",
+    "version": "V2",
+    "total": "2000",
+    "limiteOperacion": "800",
+    "limiteDiario": "1400",
+    "pausado": false,
+    "implementacionSlot": "0x000000000000000000000000eab707e810ee916e75b09e51b5cda2d47b80f716",
+    "slots": [
+      "0x00000000000000000000000000000000000000000000000000000000000007d0",
+      "0x0000000000000000000000000000000000000000000000000000000000000320",
+      "0x0000000000000000000000000000000000000000000000000000000000000578",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "0x00000000000000000000000000000000000000000000000000000000000007d0"
+    ]
+  },
+  "recibos": [
+    {
+      "etapa": "registro V1 primera",
+      "hash": "0x1d1f416ec23e67bd1d570d0a28d4bd4910b5ee831ace70f5a4eb103ad30e5faf",
+      "bloque": 4,
+      "status": 1,
+      "gasUsado": "105537",
+      "logs": [
+        {
+          "address": "0x2F5cAE5e4c7b29BA45b7c2F99325773aFdC128f0",
+          "topics": [
+            "0x036b42132f5977a2fb4e043f83dcbca80a96c266c620b5d81159588c6689937a",
+            "0xb429b29236a351ceb5ecb86a494bb786a831a844c2ca90919b267f9b644d921e",
+            "0x0000000000000000000000004ead04f3d088c7f5813d834242be3f31ac827470"
+          ],
+          "data": "0x000000000000000000000000000000000000000000000000000000000000025800000000000000000000000000000000000000000000000000000000000002580000000000000000000000000000000000000000000000000000000000005102"
+        }
+      ]
+    },
+    {
+      "etapa": "registro V1 segunda",
+      "hash": "0x60c08d4cf3f8875bc8810686a401324f9e769ba607ce29dbfcdbf8cc24064e89",
+      "bloque": 5,
+      "status": 1,
+      "gasUsado": "71337",
+      "logs": [
+        {
+          "address": "0x2F5cAE5e4c7b29BA45b7c2F99325773aFdC128f0",
+          "topics": [
+            "0x036b42132f5977a2fb4e043f83dcbca80a96c266c620b5d81159588c6689937a",
+            "0x82e3768a8f931d446b971cfb8d14e28c8f6504740ded022c88ebd0fbcfbb8639",
+            "0x0000000000000000000000004ead04f3d088c7f5813d834242be3f31ac827470"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000000000000002bc00000000000000000000000000000000000000000000000000000000000005140000000000000000000000000000000000000000000000000000000000005102"
+        }
+      ]
+    },
+    {
+      "etapa": "rechazo del exceso diario",
+      "hash": "0x2df53e887704630431e05f640d794495edf4c9ed05232e87ff6a148611208296",
+      "bloque": 6,
+      "status": 0,
+      "gasUsado": "40422",
+      "logs": []
+    },
+    {
+      "etapa": "pausa",
+      "hash": "0x059b2af5cf143e71bfc2832f3e65999d9fb2f86af7a24a2c54a365a686091d97",
+      "bloque": 7,
+      "status": 1,
+      "gasUsado": "51986",
+      "logs": [
+        {
+          "address": "0x2F5cAE5e4c7b29BA45b7c2F99325773aFdC128f0",
+          "topics": [
+            "0x62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a258"
+          ],
+          "data": "0x000000000000000000000000caa5f9fe0044a82123d7a273b4df863ca0264f2c"
+        }
+      ]
+    },
+    {
+      "etapa": "upgrade V2",
+      "hash": "0x3a5def04e9de8e3c366acc7d6f6989918ba0759b70113de593c2520e3a0b2bad",
+      "bloque": 8,
+      "status": 1,
+      "gasUsado": "40013",
+      "logs": [
+        {
+          "address": "0x2F5cAE5e4c7b29BA45b7c2F99325773aFdC128f0",
+          "topics": [
+            "0xbc7cd75a20ee27fd9adebab32041f755214dbc6bffa90cc0225b39da2e5c2d3b",
+            "0x000000000000000000000000eab707e810ee916e75b09e51b5cda2d47b80f716"
+          ],
+          "data": "0x"
+        }
+      ]
+    },
+    {
+      "etapa": "configuración V2",
+      "hash": "0xdb0a1985279ae2f979eb4f66b131105bfe889f126194a19f0a5675550c87764d",
+      "bloque": 9,
+      "status": 1,
+      "gasUsado": "61915",
+      "logs": [
+        {
+          "address": "0x2F5cAE5e4c7b29BA45b7c2F99325773aFdC128f0",
+          "topics": [
+            "0xc7f505b2f371ae2175ee4913f4499e1f2633a7b5936321eed1cdaeb6115181d2"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000000000000000000002"
+        }
+      ]
+    },
+    {
+      "etapa": "reanudar",
+      "hash": "0x282a3b8b0364e4487e82251800a31122de2f6e3de0359fb407f9fb8ffb36db16",
+      "bloque": 10,
+      "status": 1,
+      "gasUsado": "30175",
+      "logs": [
+        {
+          "address": "0x2F5cAE5e4c7b29BA45b7c2F99325773aFdC128f0",
+          "topics": [
+            "0x5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa"
+          ],
+          "data": "0x000000000000000000000000caa5f9fe0044a82123d7a273b4df863ca0264f2c"
+        }
+      ]
+    },
+    {
+      "etapa": "rechazo del exceso global",
+      "hash": "0xe972512320bc89754f2b617fa5af75b5025792ffaa5f5ea79a0c5a7bcd5af360",
+      "bloque": 12,
+      "status": 0,
+      "gasUsado": "44877",
+      "logs": []
+    },
+    {
+      "etapa": "registro legítimo V2",
+      "hash": "0x59b908a8d1a65882268180822f133d12631b0e1814af454095c5d22fcf8dd958",
+      "bloque": 13,
+      "status": 1,
+      "gasUsado": "90891",
+      "logs": [
+        {
+          "address": "0x2F5cAE5e4c7b29BA45b7c2F99325773aFdC128f0",
+          "topics": [
+            "0x036b42132f5977a2fb4e043f83dcbca80a96c266c620b5d81159588c6689937a",
+            "0xfa369c103a0dc6c78261b1c1c79982bc82808520f7cb6dbc7bb84ea96965efaf",
+            "0x0000000000000000000000004ead04f3d088c7f5813d834242be3f31ac827470"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000000000000000000258000000000000000000000000000000000000000000000000000000000000076c0000000000000000000000000000000000000000000000000000000000005103"
+        }
+      ]
+    },
+    {
+      "etapa": "frontera global exacta",
+      "hash": "0xd5177b1c3a0388dae943f0f40853633414daf143e04afe847e4763245977b7c7",
+      "bloque": 14,
+      "status": 1,
+      "gasUsado": "73779",
+      "logs": [
+        {
+          "address": "0x2F5cAE5e4c7b29BA45b7c2F99325773aFdC128f0",
+          "topics": [
+            "0x036b42132f5977a2fb4e043f83dcbca80a96c266c620b5d81159588c6689937a",
+            "0x9ae42bbbc635465c6c55e6955ad265d6fbac13d620b611e589c5678d8d96eaa1",
+            "0x0000000000000000000000004ead04f3d088c7f5813d834242be3f31ac827470"
+          ],
+          "data": "0x000000000000000000000000000000000000000000000000000000000000006400000000000000000000000000000000000000000000000000000000000007d00000000000000000000000000000000000000000000000000000000000005103"
+        }
+      ]
+    },
+    {
+      "etapa": "rechazo después de frontera",
+      "hash": "0xb8345bab3297fc22c8b17364abf126d297a6bf39dc678d1031d9eeb5bc904dec",
+      "bloque": 15,
+      "status": 0,
+      "gasUsado": "44865",
+      "logs": []
+    }
+  ],
+  "alcance": "Ejecución EVM local en memoria. No constituye una prueba de consenso entre organizaciones."
+}

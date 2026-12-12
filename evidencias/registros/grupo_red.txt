@@ -1,0 +1,6 @@
+[OK] R01 indicadores de riesgo elevado
+[OK] R02 escenario con controles aplicados
+[OK] R03 el indicador PoW no se aplica a otro modelo
+[OK] R04 mitad exacta no se etiqueta como mayoría PoW
+
+Comprobaciones correctas: 4/4

@@ -1,0 +1,50 @@
+{
+  "caso": "CacaoAndes",
+  "total": 8,
+  "correctas": 8,
+  "pendientes": 0,
+  "errores": 0,
+  "resultados": [
+    {
+      "caso": "P01 consulta autorizada",
+      "grupo": "rpc",
+      "estado": "OK"
+    },
+    {
+      "caso": "P02 credencial incorrecta",
+      "grupo": "rpc",
+      "estado": "OK"
+    },
+    {
+      "caso": "P03 origen fuera de política",
+      "grupo": "rpc",
+      "estado": "OK"
+    },
+    {
+      "caso": "P04 métodos administrativos y de escritura bloqueados",
+      "grupo": "rpc",
+      "estado": "OK"
+    },
+    {
+      "caso": "H01 pasarela consulta el chainId de la EVM local",
+      "grupo": "rpc",
+      "estado": "OK"
+    },
+    {
+      "caso": "H02 pasarela rechaza credencial incorrecta",
+      "grupo": "rpc",
+      "estado": "OK"
+    },
+    {
+      "caso": "H03 límite de solicitudes de la sesión",
+      "grupo": "rpc",
+      "estado": "OK"
+    },
+    {
+      "caso": "H04 eth_call consulta el acumulado sin escribir",
+      "grupo": "rpc",
+      "estado": "OK"
+    }
+  ],
+  "alcancePruebas": "Cada comprobación usa un snapshot que se revierte después; los recibos de la demostración final se guardan por separado."
+}

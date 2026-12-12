@@ -1,0 +1,15 @@
+[OK] C01 transacción cambia storage y emite evento con gas
+[OK] C02 consulta view no genera bloque ni modifica storage
+[OK] C03 cuenta sin rol no registra
+[OK] C04 cantidad cero rechazada
+[OK] C05 referencia vacía rechazada
+[OK] C06 operación superior al límite rechazada
+[OK] C07 frontera exacta por operación aceptada
+[OK] C08 referencia repetida rechazada
+[OK] C09 exceso diario y reversión de referencias
+[OK] C10 frontera diaria exacta y siguiente unidad
+[OK] C11 pausa detiene al operador
+[OK] C12 operador no puede pausar
+[OK] C13 inicialización única y bloqueo de la implementación
+
+Comprobaciones correctas: 13/13

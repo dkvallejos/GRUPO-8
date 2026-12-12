@@ -1,0 +1,30 @@
+{
+  "caso": "CacaoAndes",
+  "total": 4,
+  "correctas": 4,
+  "pendientes": 0,
+  "errores": 0,
+  "resultados": [
+    {
+      "caso": "R01 indicadores de riesgo elevado",
+      "grupo": "red",
+      "estado": "OK"
+    },
+    {
+      "caso": "R02 escenario con controles aplicados",
+      "grupo": "red",
+      "estado": "OK"
+    },
+    {
+      "caso": "R03 el indicador PoW no se aplica a otro modelo",
+      "grupo": "red",
+      "estado": "OK"
+    },
+    {
+      "caso": "R04 mitad exacta no se etiqueta como mayoría PoW",
+      "grupo": "red",
+      "estado": "OK"
+    }
+  ],
+  "alcancePruebas": "Cada comprobación usa un snapshot que se revierte después; los recibos de la demostración final se guardan por separado."
+}

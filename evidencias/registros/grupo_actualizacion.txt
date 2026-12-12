@@ -1,0 +1,11 @@
+[OK] U01 almacenamiento conserva el prefijo y añade límite global
+[OK] U02 actualización exige rol y pausa previa
+[OK] U03 actualización conserva dirección código del proxy estado y roles
+[OK] U04 configuración global no puede quedar bajo el acumulado
+[OK] U05 V2 sin configurar rechaza operaciones
+[OK] U06 exceso global rechazado después del cambio de día
+[OK] U07 operación legítima de V2 aceptada
+[OK] U08 frontera global exacta y siguiente unidad
+[OK] U09 V2 conserva controles unitarios diarios y de pausa
+
+Comprobaciones correctas: 9/9
