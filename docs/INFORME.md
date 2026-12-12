@@ -12,7 +12,7 @@ Fecha: 12 de diciembre de 2026
 Versión de Node.js: 24.24.0 (npm ci --ignore-scripts con el package-lock.json entregado)
 Identificador de entrega o commit: último commit de la rama principal; las evidencias están en el commit "Evidencias de una misma ejecución: 40/40 comprobaciones y 48/48 pruebas" (ver `CHANGELOG.md` y `git log`).
 
-Resultado global: **40/40 comprobaciones del caso**, **48/48 pruebas automáticas** (8 base + 40 del caso) y **21/21 controles de coherencia** sobre las evidencias. Estado inicial antes de mis cambios: 6/40 comprobaciones, 34 pendientes y 0 errores (`evidencias/registros/estado_inicial_6de40.txt`).
+Resultado global: **40/40 comprobaciones del caso**, **48/48 pruebas automáticas** (8 base + 40 del caso) y **21/21 controles de coherencia** sobre las evidencias. Estado inicial antes de nuestros cambios: 6/40 comprobaciones, 34 pendientes y 0 errores (`evidencias/registros/estado_inicial_6de40.txt`).
 
 ## Arquitectura y alcance
 
@@ -42,15 +42,15 @@ Resultado global: **40/40 comprobaciones del caso**, **48/48 pruebas automática
 
 | Tarea | Requisito | Implementación | Comprobaciones relacionadas |
 |---|---|---|---|
-| 1 | Riesgos por recurso, identidad, pares y confirmación | `src/actividad.mjs > analizarRiesgos`: sumo el peso por operador en un `Map` antes de calcular la proporción; `POW_MAYORITARIO` solo si `modelo === 'PoW'`, total > 0 y proporción estrictamente > 0,5. Identidades concentradas si hay más de un validador y un único propietario; pares sin diversidad si hay menos de 2 proveedores; confirmación insuficiente si observadas < requeridas. Devuelvo el arreglo ordenado. | R01 a R04 |
-| 2 | Credencial, origen y métodos | `autorizarRPC`: comparo `Bearer ${token}` con `timingSafeEqual` después de comprobar longitudes iguales (401). Luego origen exacto (403) y método en lista blanca (403). Solo con las tres devuelve `{permitido:true, codigo:200}`. | P01 a P04 y H01 a H04 |
+| 1 | Riesgos por recurso, identidad, pares y confirmación | `src/actividad.mjs > analizarRiesgos`: sumamos el peso por operador en un `Map` antes de calcular la proporción; `POW_MAYORITARIO` solo si `modelo === 'PoW'`, total > 0 y proporción estrictamente > 0,5. Identidades concentradas si hay más de un validador y un único propietario; pares sin diversidad si hay menos de 2 proveedores; confirmación insuficiente si observadas < requeridas. Devolvemos el arreglo ordenado. | R01 a R04 |
+| 2 | Credencial, origen y métodos | `autorizarRPC`: comparamos `Bearer ${token}` con `timingSafeEqual` después de comprobar longitudes iguales (401). Luego origen exacto (403) y método en lista blanca (403). Solo con las tres devuelve `{permitido:true, codigo:200}`. | P01 a P04 y H01 a H04 |
 | 3 | Dependencias y vigencia | `validarDependencia`: dominio igual, `pruebaValida === true` (estricto, no "truthy"), nonce entero seguro > `ultimoNonce`, edad entera entre 0 y 60 inclusive, al menos 2 fuentes distintas y todas permitidas. | D01 a D06 |
 | 4 | Validación elemental de operaciones | `ReglasOperativas.validarOperacion`: `ReferenciaVacia` si `bytes32(0)`, `CantidadCero` si 0, `LimiteUnitarioExcedido` si `cantidad > limite` (800 se acepta). | C04 a C07 |
 | 5 | Registro, unicidad, límite diario y eventos | `RegistroV1.registrar` con `onlyRole(OPERADOR) whenNotPaused` intactos. Orden: biblioteca, referencia repetida, día = `block.timestamp / 1 days`, `procesadoPorDia[dia] + cantidad <= limiteDiario`, `_comprobarLimiteExtra`, y recién después escrituras (referencia, total, día) y `emit OperacionRegistrada`. | C01 a C13 |
-| 6 | Actualización con rol y pausa | `_authorizeUpgrade`: `_checkRole(ACTUALIZADOR)` y luego `_requirePaused()`. No toqué la herencia UUPS ni el slot. | U02 a U04 |
+| 6 | Actualización con rol y pausa | `_authorizeUpgrade`: `_checkRole(ACTUALIZADOR)` y luego `_requirePaused()`. No tocamos la herencia UUPS ni el slot. | U02 a U04 |
 | 7 | Límite global y configuración segura | `RegistroV2._comprobarLimiteExtra`: `ConfiguracionV2Pendiente` si `limiteGlobal == 0`; `LimiteGlobalExcedido` si `totalProcesado + cantidad > limiteGlobal`. `limiteGlobal` queda al final (slot 5). | U05 a U09 |
 
-No modifiqué nombres, parámetros, variables, orden de almacenamiento, modificadores, pruebas ni datos. En el código del laboratorio, `git diff 48e53fb..HEAD -- contracts src test datos` solo cambia el cuerpo de las siete funciones que tenían `PENDIENTE` (más comentarios explicativos). Lo demás que agregué es nuevo y está aparte: `scripts/verificar_evidencias.mjs`, la carpeta `evidencias/`, la documentación y el `CHANGELOG.md`.
+No modificamos nombres, parámetros, variables, orden de almacenamiento, modificadores, pruebas ni datos. En el código del laboratorio, `git diff 48e53fb..HEAD -- contracts src test datos` solo cambia el cuerpo de las siete funciones que tenían `PENDIENTE` (más comentarios explicativos). Lo demás que agregamos es nuevo y está aparte: `scripts/verificar_evidencias.mjs`, la carpeta `evidencias/`, la documentación y el `CHANGELOG.md`.
 
 ## Registro de decisiones
 
@@ -95,7 +95,7 @@ Todas las evidencias de `evidencias/` vienen de **una misma ejecución** (`node 
 | 14 | frontera global exacta (100) | 1 | 73.779 | OperacionRegistrada, acumulado 2.000 | `<=` permite llegar exactamente al límite |
 | 15 | rechazo después de frontera (1) | 0 | 44.865 | ninguno | La unidad siguiente se rechaza |
 
-Observación sobre gas: el rechazo de la cuenta externa (C03, 29.459) es más barato que el rechazo diario (40.422) porque falla en el modificador `onlyRole`, antes de leer el estado del día. Los dos rechazos globales (44.877 y 44.865) cuestan algo más porque ejecutan la biblioteca, la lectura diaria y además la lectura de `limiteGlobal`. No convierto el gas a dinero: es una medida de ejecución local.
+Observación sobre gas: el rechazo de la cuenta externa (C03, 29.459) es más barato que el rechazo diario (40.422) porque falla en el modificador `onlyRole`, antes de leer el estado del día. Los dos rechazos globales (44.877 y 44.865) cuestan algo más porque ejecutan la biblioteca, la lectura diaria y además la lectura de `limiteGlobal`. No convertimos el gas a dinero: es una medida de ejecución local.
 
 **Simulación previa vs. transacción enviada:** `src/entorno.mjs` primero hace `staticCall` (un `eth_call`) para conocer el nombre del error y luego envía la transacción con `gasLimit` explícito de 1.000.000. Sin el gas explícito, la estimación fallaría y la transacción ni siquiera se enviaría, así que no habría recibo de fallo que analizar. La simulación sirve para diagnosticar; solo el recibo con status 0 prueba que la reversión se incluyó en un bloque y consumió gas.
 
@@ -112,17 +112,17 @@ Observación sobre gas: el rechazo de la cuenta externa (C03, 29.459) es más ba
 
 ### Verificación propia de las evidencias
 
-Agregué `scripts/verificar_evidencias.mjs` (no modifica nada del laboratorio) para revisar que los cuatro archivos cuenten la misma historia y no contengan secretos. Resultado: **21/21** (`evidencias/verificacion_evidencias.json`). Deriva las 20 claves privadas de las cuentas de desarrollo de Hardhat (mnemónico público de prueba) y busca que **no** aparezcan, junto con `Bearer`, `token`, `privateKey`, `mnemonic`, `password` y `secret`.
+Agregamos `scripts/verificar_evidencias.mjs` (no modifica nada del laboratorio) para revisar que los cuatro archivos cuenten la misma historia y no contengan secretos. Resultado: **21/21** (`evidencias/verificacion_evidencias.json`). Deriva las 20 claves privadas de las cuentas de desarrollo de Hardhat (mnemónico público de prueba) y busca que **no** aparezcan, junto con `Bearer`, `token`, `privateKey`, `mnemonic`, `password` y `secret`.
 
-Para comprobar que el control realmente detecta algo hice dos pruebas negativas en una copia fuera del repositorio: (1) agregué un archivo con la clave privada de la cuenta 0 y un campo `token` → el control falló como debía (20/21); (2) cambié `final.total` a 2001 → falló "Antes de la frontera 1900 y final exactamente 2000". En el primer intento la clave que pegué estaba mal copiada y el control no la detectó; lo revisé derivando la clave con ethers y repetí la prueba con el valor correcto. Lo dejo anotado porque una prueba negativa mal construida puede dar una falsa sensación de seguridad.
+Para comprobar que el control realmente detecta algo hicimos dos pruebas negativas en una copia fuera del repositorio: (1) agregamos un archivo con la clave privada de la cuenta 0 y un campo `token` → el control falló como debía (20/21); (2) cambiamos `final.total` a 2001 → falló "Antes de la frontera 1900 y final exactamente 2000". En el primer intento la clave que pegamos estaba mal copiada y el control no la detectó; lo revisamos derivando la clave con ethers y repetimos la prueba con el valor correcto. Lo dejamos anotado porque una prueba negativa mal construida puede dar una falsa sensación de seguridad.
 
 ### Inconsistencias encontradas y cómo las resolví
 
-1. El README indicaba que al clonar se creaba `semana1-autonomo-cacaoandes` y luego pedía `cd s2-seguridad-blockchain`; la carpeta real es `semana2-seguridad-blockchain`. Lo corregí.
-2. `docs/VERIFICACION.md` describía solo el estado inicial (6/40). Agregué el estado resuelto que obtuve, sin borrar el inicial.
-3. `scripts/diagnostico.mjs` sigue imprimiendo "En el autónomo están pendientes" aunque ya estén resueltas. No lo cambié porque es material del docente y no afecta el resultado; lo dejo documentado.
-4. `salidas/` está en `.gitignore`, así que copié los cuatro productos y los parciales por grupo a `evidencias/` desde la misma corrida.
-5. El docente verificó con Node 24.22.1 y yo usé 24.24.0; como las dependencias se instalaron con `npm ci` desde el lockfile, el diagnóstico y las 48 pruebas dieron igual.
+1. El README indicaba que al clonar se creaba `semana1-autonomo-cacaoandes` y luego pedía `cd s2-seguridad-blockchain`; la carpeta real es `semana2-seguridad-blockchain`. Lo corregimos.
+2. `docs/VERIFICACION.md` describía solo el estado inicial (6/40). Agregamos el estado resuelto que obtuvimos, sin borrar el inicial.
+3. `scripts/diagnostico.mjs` sigue imprimiendo "En el autónomo están pendientes" aunque ya estén resueltas. No lo cambiamos porque es material del docente y no afecta el resultado; lo dejamos documentado.
+4. `salidas/` está en `.gitignore`, así que copiamos los cuatro productos y los parciales por grupo a `evidencias/` desde la misma corrida.
+5. El docente verificó con Node 24.22.1 y nosotros usamos 24.24.0; como las dependencias se instalaron con `npm ci` desde el lockfile, el diagnóstico y las 48 pruebas dieron igual.
 
 ## Análisis de los pasos esperados
 
@@ -154,7 +154,7 @@ Para comprobar que el control realmente detecta algo hice dos pruebas negativas 
 
 ### Paso 3. Ejecutar V1 e interpretar sus efectos
 
-- Mantuve `onlyRole(OPERADOR) whenNotPaused`. Validé todo antes de escribir (patrón checks-effects) y emití el evento al final.
+- Mantuvimos `onlyRole(OPERADOR) whenNotPaused`. Validamos todo antes de escribir (patrón checks-effects) y emitimos el evento al final.
 - Casos: cantidad 0 → `CantidadCero` (C04); referencia vacía → `ReferenciaVacia` (C05); 801 → `LimiteUnitarioExcedido` (C06); 800 → aceptada (C07); repetida → `ReferenciaRepetida` (C08); 600 + 700 + 200 → `LimiteDiarioExcedido` y la referencia rechazada queda en `false` (C09); 800 + 600 = 1.400 exacto aceptado y 1 más rechazado (C10).
 - **Almacenamiento, recibos, logs y gas:** ver la tabla de recibos. La transacción revertida del bloque 6 fue incluida y consumió 40.422 de gas, pero no dejó logs ni cambió `totalProcesado` (1.300). La EVM deshace todas las escrituras de la llamada; lo único que queda es el recibo de fallo y el gas pagado.
 - **Simulación vs. envío:** ver la explicación de `staticCall` y gas explícito arriba.
@@ -176,7 +176,7 @@ Para comprobar que el control realmente detecta algo hice dos pruebas negativas 
 - Día siguiente (bloque 11 vacío, día 20738 → 20739): 800 → 2.100 > 2.000 rechazado (bloque 12, aunque el diario lo habría permitido); 600 → 1.900 aceptado; 100 → 2.000 exacto aceptado; 1 → rechazado.
 - **Por qué el tiempo afecta solo al diario:** `procesadoPorDia` está indexado por `block.timestamp / 1 days`; al cambiar el día se usa una clave nueva que empieza en 0. `totalProcesado` no tiene índice temporal; es un acumulado histórico que nunca se reinicia.
 - **Regresión en V2 (U09):** 801 rechazado, 800 + 600 = 1.400 en el día aceptado y 1 más rechazado, y registro en pausa rechazado.
-- **Snapshots vs. recorrido final:** cada una de las 40 comprobaciones corre dentro de `evm_snapshot` / `evm_revert`, por eso no se contaminan entre sí. La demostración se ejecuta después sin revertir y sus recibos (bloques 4 a 15) son los únicos que forman una historia continua. No mezclé archivos de corridas distintas.
+- **Snapshots vs. recorrido final:** cada una de las 40 comprobaciones corre dentro de `evm_snapshot` / `evm_revert`, por eso no se contaminan entre sí. La demostración se ejecuta después sin revertir y sus recibos (bloques 4 a 15) son los únicos que forman una historia continua. No mezclamos archivos de corridas distintas.
 
 ### Paso 6. Emitir una recomendación sustentada
 
