@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="es-EC">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infraestructura y operación · Puente Aula</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.52;
+      background: #eff4f7;
+      color: #102b40;
+      --navy: #10283d;
+      --ink: #102b40;
+      --muted: #435969;
+      --line: #ccdbe4;
+      --white: #fff;
+      --blue: #245b91;
+      --blue-tint: #eaf2fa;
+      --teal: #0c6156;
+      --teal-tint: #e3f3ed;
+      --amber: #794511;
+      --amber-tint: #fff1dc;
+      --neutral-tint: #edf3f6;
+    }
+
+    *, *::before, *::after { box-sizing: border-box }
+    [hidden] { display: none !important }
+    body { margin: 0 }
+    h1, h2, h3, p, dl, dd { margin: 0 }
+    button, summary { font: inherit }
+    button { cursor: pointer }
+    button:disabled { cursor: default }
+    :focus-visible { outline: 3px solid #176d9d; outline-offset: 4px }
+    .shell { width: min(82rem, calc(100% - 2.8rem)); margin-inline: auto }
+
+    .masthead { background: var(--navy); color: var(--white); padding: 2.1rem 0 2.4rem }
+    .course { color: #a9e3d6; font-weight: 700; font-size: .94rem }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; letter-spacing: -.045em; margin: .37rem 0 .7rem }
+    .masthead .lead { color: #dfebf2; max-width: 47rem }
+    main { padding: 1.35rem 0 2.4rem }
+    h2 { font-size: 1.24rem; line-height: 1.25; letter-spacing: -.015em }
+    h3 { font-size: 1.04rem; line-height: 1.27 }
+
+    .case-picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; margin: .65rem 0 .95rem }
+    .case-picker button {
+      color: var(--ink);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: .55rem;
+      font-weight: 700;
+      padding: .55rem .7rem;
+      min-height: 2.85rem;
+      line-height: 1.25;
+    }
+    .case-picker button:hover { border-color: var(--teal) }
+    .case-picker button[aria-pressed="true"] { background: var(--teal); color: var(--white); border-color: var(--teal) }
+    .case-context { color: var(--muted); margin-bottom: 1rem; max-width: 56rem }
+
+    .flow { display: grid; grid-template-columns: 1fr 1.18fr 1.25fr .97fr; gap: 1.15rem; margin-bottom: 1.1rem }
+    .stage {
+      position: relative;
+      min-width: 0;
+      padding: .9rem;
+      border: 1px solid var(--line);
+      border-top: .24rem solid var(--blue);
+      border-radius: .65rem;
+      background: var(--white);
+    }
+    .stage:nth-child(3), .stage:nth-child(4) { border-top-color: var(--teal) }
+    .stage:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      top: 2.15rem;
+      left: calc(100% + .12rem);
+      width: .82rem;
+      height: .58rem;
+      background: #5e7b8f;
+      clip-path: polygon(0 36%, 67% 36%, 67% 0, 100% 50%, 67% 100%, 67% 64%, 0 64%);
+    }
+    .stage h3 { margin-bottom: .65rem }
+    .muted { color: var(--muted) }
+    .small { font-size: .88rem }
+    .number { font-size: clamp(1.9rem, 4vw, 2.65rem); line-height: 1.1; font-weight: 850; letter-spacing: -.035em }
+    .amount { display: flex; flex-wrap: wrap; align-items: baseline; gap: .16rem .45rem; margin: .4rem 0 }
+    .amount .unit { font-weight: 650; font-size: .97rem }
+    .tag {
+      display: inline-block;
+      max-width: 100%;
+      padding: .12rem .5rem;
+      border-radius: .35rem;
+      color: var(--blue);
+      background: var(--blue-tint);
+      font-size: .84rem;
+      font-weight: 750;
+    }
+    [data-tone="good"] { color: var(--teal); background: var(--teal-tint) }
+    [data-tone="alert"] { color: var(--amber); background: var(--amber-tint) }
+    [data-tone="neutral"] { color: var(--muted); background: var(--neutral-tint) }
+    .providers { display: grid; gap: .4rem; margin-bottom: .5rem }
+    .provider { border: 1px solid #c3d5e3; border-radius: .45rem; padding: .44rem .48rem; background: #f4f8fc }
+    .provider p { color: #2b516d; font-weight: 750; font-size: .87rem }
+    .endpoints { display: flex; gap: .32rem; flex-wrap: wrap; margin-top: .23rem }
+    .endpoint { padding: .1rem .45rem; background: var(--white); border: 1px solid #c3d5e3; border-radius: .3rem; font-size: .84rem; font-weight: 750 }
+    .provider-summary { font-size: .89rem; font-weight: 750; margin-top: .15rem }
+    .rpc-observation { margin-top: .22rem }
+    .check-list { display: grid; gap: .37rem; padding: 0; margin: 0; list-style: none }
+    .check-list li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem .45rem; font-size: .89rem }
+    .check-list .tag { font-size: .79rem }
+    .oracle-input { border-radius: .45rem; margin-top: .58rem; padding: .49rem .56rem; background: #f2f6fa; border: 1px solid #d4e0e9 }
+    .oracle-input strong { font-size: .9rem }
+    .oracle-input p { font-size: .83rem; color: var(--muted) }
+    .oracle-input[data-tone="alert"] { color: var(--amber); background: var(--amber-tint); border-color: #e1c29d }
+    .oracle-input[data-tone="alert"] p { color: var(--amber) }
+    .reserve-note { margin: .27rem 0 .63rem }
+
+    .result-row { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: 1.05rem }
+    .panel { border: 1px solid var(--line); background: var(--white); border-radius: .65rem; padding: .92rem 1rem }
+    .panel h2 { margin-bottom: .42rem }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .7rem 0 }
+    .primary, .secondary { padding: .53rem .77rem; border-radius: .42rem; min-height: 2.7rem; font-weight: 735; line-height: 1.25 }
+    .primary { background: var(--navy); color: var(--white); border: 1px solid var(--navy) }
+    .primary:hover:not(:disabled) { background: #194561 }
+    .primary:disabled { color: #40576a; border-color: #cddbe4; background: #e8eff3 }
+    .secondary { border: 1px solid var(--line); background: var(--white); color: var(--ink) }
+    .secondary:hover { border-color: var(--teal); color: var(--teal) }
+    .result { padding: .62rem .75rem; border-radius: .45rem; border-left: .22rem solid currentColor }
+    .result h3 { margin-bottom: .16rem }
+    .result p { font-size: .94rem }
+    .monitor-log { margin-top: .52rem }
+    .monitor-log dl { display: grid; grid-template-columns: minmax(0, 6rem) minmax(0, 1fr); gap: .32rem .65rem; align-items: baseline; font-size: .91rem; margin-top: .44rem }
+    .monitor-log dt { font-weight: 750 }
+    .monitor-log dd { overflow-wrap: anywhere }
+
+    .governance { margin-top: .95rem; border: 1px solid var(--line); background: var(--white); border-radius: .65rem; padding: .55rem 1rem }
+    summary { color: var(--teal); font-weight: 750; padding: .29rem 0; cursor: pointer }
+    .role-table { width: 100%; border-collapse: collapse; margin: .5rem 0 .4rem; font-size: .91rem }
+    .role-table th, .role-table td { padding: .42rem .53rem; border-top: 1px solid var(--line); text-align: left; vertical-align: top }
+    .role-table thead { background: var(--neutral-tint) }
+    .footnote { font-size: .88rem; color: var(--muted); margin-top: .72rem }
+
+    @media (max-width: 58rem) {
+      .flow { grid-template-columns: 1fr; gap: 1rem }
+      .stage:not(:last-child)::after { top: calc(100% + .21rem); left: 1.13rem; transform: rotate(90deg) }
+      .check-list li { justify-content: flex-start; column-gap: .7rem }
+    }
+    @media (max-width: 40rem) {
+      .shell { width: calc(100% - 1.4rem) }
+      .masthead { padding: 1.45rem 0 1.65rem }
+      .case-picker { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+      .result-row { grid-template-columns: 1fr }
+      .monitor-log dl { grid-template-columns: minmax(0, 4.7rem) minmax(0, 1fr) }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell">
+      <p class="course">Semana 2 · Seguridad Blockchain y Smart Contracts</p>
+      <h1>Infraestructura y operación</h1>
+      <p class="lead">Sigue un depósito de <strong>20 unidades</strong> desde la cadena de origen hasta el contrato de destino del <strong>Puente Aula</strong>.</p>
+    </div>
+  </header>
+
+  <main class="shell">
+    <h2>Elige una situación</h2>
+    <div class="case-picker" role="group" aria-label="Situación del puente">
+      <button type="button" data-scenario="shared" aria-pressed="true" aria-controls="demostracion">Dos RPC, un proveedor</button>
+      <button type="button" data-scenario="proof" aria-pressed="false" aria-controls="demostracion">Prueba pendiente</button>
+      <button type="button" data-scenario="oracle" aria-pressed="false" aria-controls="demostracion">Oráculo vencido</button>
+      <button type="button" data-scenario="ready" aria-pressed="false" aria-controls="demostracion">Controles satisfechos</button>
+    </div>
+
+    <div id="demostracion">
+      <p class="case-context" id="scenario-context" aria-live="polite">Los servicios RPC 1 y RPC 2 coinciden en el depósito informado. Ambos consultan el mismo nodo del proveedor A.</p>
+
+      <section class="flow" aria-label="Recorrido de los datos del depósito hasta la decisión en destino">
+        <article class="stage">
+          <h3>Cadena de origen</h3>
+          <p class="muted small">Depósito D-20 · Bloque 154</p>
+          <p class="amount"><span class="number">20</span><span class="unit">unidades</span></p>
+          <p class="tag" data-tone="good">Finalidad alcanzada</p>
+        </article>
+
+        <article class="stage">
+          <h3>Nodos y servicios RPC</h3>
+          <div class="providers">
+            <div class="provider">
+              <p>Proveedor A · Nodo A</p>
+              <div class="endpoints"><span class="endpoint">RPC 1</span><span class="endpoint" id="shared-endpoint">RPC 2</span></div>
+            </div>
+            <div class="provider" id="independent-provider" hidden>
+              <p>Proveedor B · Nodo B</p>
+              <div class="endpoints"><span class="endpoint">RPC 2</span></div>
+            </div>
+          </div>
+          <p class="provider-summary" id="provider-summary">2 servicios · 1 operador</p>
+          <p class="small muted rpc-observation">Ambas consultas reportan D-20 en el bloque 154.</p>
+        </article>
+
+        <article class="stage">
+          <h3>Verificador del puente</h3>
+          <ul class="check-list">
+            <li><span>Fuentes independientes</span><strong class="tag" id="rpc-status" data-tone="alert">Falta un operador</strong></li>
+            <li><span>Prueba del depósito</span><strong class="tag" id="proof-status" data-tone="good">Válida para D-20</strong></li>
+            <li><span>Valor de 20 unidades</span><strong class="tag" id="value-status" data-tone="good">USD 40 ≤ USD 50</strong></li>
+          </ul>
+          <div class="oracle-input" id="oracle-input">
+            <strong>Oráculo de precio</strong>
+            <p id="oracle-observation">USD 2 por unidad · hace 2 min</p>
+            <p>Vigencia máxima de 5 minutos</p>
+          </div>
+        </article>
+
+        <article class="stage">
+          <h3>Reserva en destino</h3>
+          <p class="muted small">Contrato del Puente Aula</p>
+          <p class="amount"><span class="number" id="reserve">100</span><span class="unit">unidades</span></p>
+          <p class="muted small reserve-note" id="reserve-note">Reserva inicial del caso.</p>
+          <p class="tag" data-tone="neutral" id="withdrawal-status">Por evaluar</p>
+        </article>
+      </section>
+
+      <div class="result-row">
+        <section class="panel" aria-labelledby="decision-title">
+          <h2 id="decision-title">¿Puede el puente liberar las 20 unidades?</h2>
+          <p id="class-question">¿Cuántos operadores respaldan la observación y cuál es la dependencia común?</p>
+          <div class="actions">
+            <button class="primary" id="evaluate" type="button">Evaluar solicitud</button>
+            <button class="secondary" id="reset" type="button" hidden>Reiniciar</button>
+          </div>
+          <div class="result" id="decision" data-tone="neutral" role="status" aria-live="polite" aria-atomic="true">
+            <h3 id="decision-label">Por evaluar</h3>
+            <p id="decision-reason">Revisa las consultas, la prueba y el precio antes de mostrar la decisión.</p>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="monitor-title">
+          <h2 id="monitor-title">Registro de monitoreo</h2>
+          <p class="muted" id="log-empty">El registro se genera al evaluar la solicitud.</p>
+          <div class="monitor-log" id="monitor-log" hidden>
+            <p class="tag" id="log-event"></p>
+            <dl>
+              <dt>Solicitud</dt><dd>D-20 · 20 unidades · bloque de origen 154</dd>
+              <dt>Observación</dt><dd id="log-evidence"></dd>
+              <dt>Acción</dt><dd id="log-action"></dd>
+            </dl>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <details class="governance">
+      <summary>Permisos y gobernanza de la operación</summary>
+      <table class="role-table">
+        <thead><tr><th scope="col">Responsabilidad</th><th scope="col">Aplicación en Puente Aula</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Consulta</th><td>El nodo mantiene una vista de la cadena. Los servicios RPC autorizados para consulta permiten al puente leer esos datos.</td></tr>
+          <tr><th scope="row">Operación</th><td>El equipo revisa alertas y documenta por qué una solicitud queda pendiente.</td></tr>
+          <tr><th scope="row">Administración</th><td>Un responsable con acceso autenticado aplica el cambio de proveedor o de configuración de RPC que se aprobó.</td></tr>
+          <tr><th scope="row">Gobernanza</th><td>El comité aprueba el cambio, conserva su evidencia y comprueba las dependencias del nuevo proveedor.</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <p class="footnote">Política del ejemplo ficticio. El puente exige dos operadores RPC independientes para corroborar el depósito, una prueba que lo vincule con el retiro y un precio vigente para comprobar el límite de USD 50.</p>
+    <noscript><p class="footnote">Activa JavaScript en el navegador para cambiar de situación y evaluar la solicitud.</p></noscript>
+  </main>
+
+  <script>
+    const operation = {
+      amount: 20,
+      initialReserve: 100,
+      requiredOperators: 2,
+      maxOracleAge: 5,
+      maxValue: 50
+    };
+
+    const baseEvidence = { secondProvider: "B", validProof: true, price: 2, oracleAge: 2 };
+    const scenarios = {
+      shared: {
+        ...baseEvidence,
+        secondProvider: "A",
+        context: "Los servicios RPC 1 y RPC 2 coinciden en el depósito informado. Ambos consultan el mismo nodo del proveedor A.",
+        question: "¿Cuántos operadores respaldan la observación y cuál es la dependencia común?"
+      },
+      proof: {
+        ...baseEvidence,
+        validProof: false,
+        context: "Dos operadores independientes reportan el mismo depósito final. El verificador aún espera la prueba que lo vincule con este retiro.",
+        question: "Si ya coinciden dos consultas independientes, ¿qué evidencia falta para autorizar la solicitud?"
+      },
+      oracle: {
+        ...baseEvidence,
+        oracleAge: 18,
+        context: "Las consultas coinciden y la prueba es válida. La última referencia de precio se publicó hace 18 minutos.",
+        question: "¿Puede el puente usar ese dato para comprobar el límite de USD 50?"
+      },
+      ready: {
+        ...baseEvidence,
+        context: "Dos operadores independientes coinciden, la prueba es válida y el precio se actualizó hace 2 minutos.",
+        question: "¿Cuál es el valor de la operación y en cuánto queda la reserva si se autoriza?"
+      }
+    };
+
+    const get = id => document.getElementById(id);
+    const caseButtons = Array.from(document.querySelectorAll('[data-scenario]'));
+    let selectedScenario = 'shared';
+
+    function getEvidence(scenario) {
+      const operators = new Set(['A', scenario.secondProvider]).size;
+      return {
+        operators,
+        independent: operators >= operation.requiredOperators,
+        fresh: scenario.oracleAge <= operation.maxOracleAge,
+        value: scenario.price * operation.amount
+      };
+    }
+
+    function setStatus(id, text, tone) {
+      const element = get(id);
+      element.textContent = text;
+      element.dataset.tone = tone;
+    }
+
+    function showScenario(key) {
+      selectedScenario = key;
+      const scenario = scenarios[key];
+      const evidence = getEvidence(scenario);
+      for (const button of caseButtons) {
+        button.setAttribute('aria-pressed', String(button.dataset.scenario === key));
+      }
+      get('scenario-context').textContent = scenario.context;
+      get('class-question').textContent = scenario.question;
+      get('shared-endpoint').hidden = evidence.independent;
+      get('independent-provider').hidden = !evidence.independent;
+      get('provider-summary').textContent = evidence.independent ? '2 servicios · 2 operadores' : '2 servicios · 1 operador';
+      setStatus('rpc-status', evidence.independent ? 'Corroboradas' : 'Falta un operador', evidence.independent ? 'good' : 'alert');
+      setStatus('proof-status', scenario.validProof ? 'Válida para D-20' : 'Pendiente', scenario.validProof ? 'good' : 'alert');
+      if (evidence.fresh) {
+        const withinLimit = evidence.value <= operation.maxValue;
+        const comparison = withinLimit ? '≤' : '>';
+        setStatus('value-status', `USD ${evidence.value} ${comparison} USD ${operation.maxValue}`, withinLimit ? 'good' : 'alert');
+      } else {
+        setStatus('value-status', 'Precio fuera de vigencia', 'alert');
+      }
+      get('oracle-observation').textContent = `USD ${scenario.price} por unidad · hace ${scenario.oracleAge} min`;
+      get('oracle-input').dataset.tone = evidence.fresh ? 'normal' : 'alert';
+      get('reserve').textContent = String(operation.initialReserve);
+      get('reserve-note').textContent = 'Reserva inicial del caso.';
+      setStatus('withdrawal-status', 'Por evaluar', 'neutral');
+      get('decision').dataset.tone = 'neutral';
+      get('decision-label').textContent = 'Por evaluar';
+      get('decision-reason').textContent = 'Revisa las consultas, la prueba y el precio antes de mostrar la decisión.';
+      get('evaluate').disabled = false;
+      get('reset').hidden = true;
+      get('monitor-log').hidden = true;
+      get('log-empty').hidden = false;
+    }
+
+    function decide(scenario, evidence) {
+      if (!evidence.independent) {
+        return {
+          authorized: false,
+          event: 'Dependencia compartida',
+          reason: 'Las dos interfaces consultan el mismo nodo. Según la política de Puente Aula, la corroboración queda pendiente hasta contar con un segundo operador independiente.',
+          observation: 'RPC 1 y RPC 2 reportan D-20 desde el nodo A del proveedor A.',
+          action: 'Corroborar el depósito con una fuente de otro operador autorizado.'
+        };
+      }
+      if (!scenario.validProof) {
+        return {
+          authorized: false,
+          event: 'Evidencia pendiente',
+          reason: 'La coincidencia entre las fuentes respalda la observación. Para autorizar el retiro, el verificador debe comprobar una prueba que vincule el depósito D-20 y la solicitud de liberar 20 unidades.',
+          observation: 'Las consultas coinciden. La prueba del depósito sigue pendiente.',
+          action: 'Obtener y verificar la prueba de origen vinculada a la solicitud.'
+        };
+      }
+      if (!evidence.fresh) {
+        return {
+          authorized: false,
+          event: 'Precio fuera de vigencia',
+          reason: `El dato tiene ${scenario.oracleAge} minutos y la política admite ${operation.maxOracleAge}. El límite de valor se comprueba cuando haya una referencia vigente.`,
+          observation: `Precio informado hace ${scenario.oracleAge} minutos. Vigencia máxima de ${operation.maxOracleAge} minutos.`,
+          action: 'Esperar una referencia vigente y volver a evaluar el valor.'
+        };
+      }
+      if (evidence.value > operation.maxValue) {
+        return {
+          authorized: false,
+          event: 'Límite de valor superado',
+          reason: `La solicitud vale USD ${evidence.value} y el límite es USD ${operation.maxValue}.`,
+          observation: 'La referencia es vigente y el valor supera el límite de la operación.',
+          action: 'Revisar la solicitud conforme al límite de operación.'
+        };
+      }
+      return {
+        authorized: true,
+        event: 'Liberación registrada',
+        reason: `Las fuentes coinciden, la prueba es válida y ${operation.amount} × USD ${scenario.price} da USD ${evidence.value}, dentro del límite de USD ${operation.maxValue}.`,
+        observation: `Dos operadores, prueba válida y valor de USD ${evidence.value}.`,
+        action: 'Conciliar la liberación de 20 unidades con la reserva en destino.'
+      };
+    }
+
+    function evaluate() {
+      const scenario = scenarios[selectedScenario];
+      const outcome = decide(scenario, getEvidence(scenario));
+      const tone = outcome.authorized ? 'good' : 'alert';
+      const status = outcome.authorized ? 'Liberación autorizada' : 'Liberación pendiente';
+      get('reserve').textContent = String(outcome.authorized ? operation.initialReserve - operation.amount : operation.initialReserve);
+      get('reserve-note').textContent = outcome.authorized ? '100 iniciales. Se liberaron 20.' : '100 iniciales. Liberación pendiente.';
+      setStatus('withdrawal-status', status, tone);
+      get('decision').dataset.tone = tone;
+      get('decision-label').textContent = status;
+      get('decision-reason').textContent = outcome.reason;
+      setStatus('log-event', outcome.event, tone);
+      get('log-evidence').textContent = outcome.observation;
+      get('log-action').textContent = outcome.action;
+      get('monitor-log').hidden = false;
+      get('log-empty').hidden = true;
+      get('evaluate').disabled = true;
+      get('reset').hidden = false;
+    }
+
+    for (const button of caseButtons) {
+      button.addEventListener('click', () => showScenario(button.dataset.scenario));
+    }
+    get('evaluate').addEventListener('click', evaluate);
+    get('reset').addEventListener('click', () => {
+      showScenario(selectedScenario);
+      get('evaluate').focus();
+    });
+    showScenario(selectedScenario);
+  </script>
+</body>
+</html>

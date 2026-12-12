@@ -21,6 +21,7 @@ Grupo 8: Cevallos Toro, Henry Paul; Sandoval Robayo, Erick Fabian; Vallejos Tapi
 | Matriz de requisitos, pruebas y evidencias | este archivo | ✔ |
 | Sin node_modules, claves privadas ni credenciales | zip sin `node_modules/`; `evidencias/verificacion_evidencias.json` (control 21) | ✔ |
 | Controles demostrados vs. que requieren gobierno externo | `docs/INFORME.md` > Controles demostrados… | ✔ |
+| Integración de todo el material del taller (PDF, zip del taller, laboratorio MediRuta, demostraciones HTML, informe semana 1) | `material_referencia/`; `docs/INFORME.md` > Material utilizado | ✔ |
 | Una prueba positiva y una negativa por capa | `docs/INFORME.md` > Evidencias > Una prueba positiva y una negativa por capa | ✔ |
 
 ## 2. Requisitos, pruebas y evidencias

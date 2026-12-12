@@ -12,9 +12,34 @@ Fecha: 12 de diciembre de 2026
 Versión de Node.js: 24.24.0 (npm ci --ignore-scripts con el package-lock.json entregado)
 Identificador de entrega o commit: último commit de la rama principal; las evidencias están en el commit "Evidencias de una misma ejecución: 40/40 comprobaciones y 48/48 pruebas" (ver `CHANGELOG.md` y `git log`).
 
-Base de trabajo: el archivo del taller `semana2-seguridad-blockchain-main.zip` (36 archivos, idénticos al repositorio inicial del docente). Sobre esa base se aplicaron las siete tareas y se regeneraron las evidencias.
+Base de trabajo: el archivo del taller `semana2-seguridad-blockchain-main.zip` (30 archivos, idénticos al repositorio inicial del docente). Sobre esa base se aplicaron las siete tareas y se regeneraron las evidencias.
 
 Resultado global: **40/40 comprobaciones del caso**, **48/48 pruebas automáticas** (8 base + 40 del caso) y **21/21 controles de coherencia** sobre las evidencias. Estado inicial antes de nuestros cambios: 6/40 comprobaciones, 34 pendientes y 0 errores (`evidencias/registros/estado_inicial_6de40.txt`).
+
+## Material utilizado y cómo se integró
+
+La entrega reúne todo el material del taller. Las copias de referencia están en `material_referencia/`.
+
+| Material | Uso en la solución |
+|---|---|
+| Escenario de estudio, Semana 2 (PDF) | Fuente de requisitos: cantidades 600/700/200/800/600/100, límites 800/1.400/2.000, roles, secuencia de actualización, pasos esperados y entregables. Cada paso esperado se analiza en la sección del mismo nombre. |
+| `semana2-seguridad-blockchain-main.zip` (taller) | Base de trabajo. Se verificó que sus 30 archivos coinciden con el repositorio inicial del docente; sobre él se resolvieron las siete tareas y se generaron las evidencias. |
+| `semana2_mediruta.zip` (laboratorio guiado) | Referencia para entender herramientas y reglas. No se copiaron sus datos: se adaptaron las reglas a CacaoAndes (tabla de abajo). |
+| package.json, package-lock.json, hardhat.config.js, .nvmrc, .gitignore y README sueltos | Se compararon por hash: son idénticos a los del taller y del laboratorio (Node 24, Hardhat 3.0.9, ethers 6.15.0, solc 0.8.30, OpenZeppelin 5.4.0). Por eso la instalación con `npm ci --ignore-scripts` es reproducible. El README suelto es el del laboratorio MediRuta. |
+| Demostraciones HTML de clase (Puente Aula) | *Ataques a redes blockchain*: 51 %, Sybil, eclipse y doble gasto, base del Paso 1 y de la Tarea 1. *Ejecución de un smart contract*: estado antes/después, evento, gas y reversión, base del Paso 3. *Infraestructura y operación*: "dos RPC, un proveedor", prueba pendiente y oráculo vencido, base de las Tareas 2 y 3 y del Paso 2. |
+| Informe de la Semana 1 del Grupo 8 | Continuidad: en la semana 1 separamos la clave de actor (firma eventos) de la clave de validador (vota bloques) para limitar el impacto de un compromiso. En esta semana aplicamos el mismo principio a los roles del contrato: administrador, operador, seguridad y actualizador en cuentas distintas. |
+
+**Adaptación de MediRuta (laboratorio) a CacaoAndes (taller):**
+
+| Parámetro | MediRuta | CacaoAndes | Consecuencia en las pruebas |
+|---|---:|---:|---|
+| Unidad | unidades de registro | sacos autorizados | Solo cambia la interpretación del negocio |
+| Límite por operación | 1.000 | 800 | C06 rechaza 801; C07 acepta 800 |
+| Límite diario | 1.800 | 1.400 | 600 + 700 = 1.300; +200 = 1.500 se rechaza |
+| Límite global V2 | 2.500 | 2.000 | 800 se rechaza (2.100), 600 deja 1.900, 100 llega a 2.000, +1 se rechaza |
+| Acumulado al actualizar | 1.700 | 1.300 | U03 conserva 1.300 en el slot 0 (`0x514`) |
+
+Las reglas (orden de validación, roles, pausa, día UTC, layout) son las mismas; lo que cambia son los datos de `datos/caso.json`, que no se modificaron porque el taller ya los trae con los valores de CacaoAndes.
 
 ## Arquitectura y alcance
 
